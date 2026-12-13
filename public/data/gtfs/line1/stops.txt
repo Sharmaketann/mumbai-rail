@@ -1,0 +1,37 @@
+stop_id,stop_code,stop_name,stop_name_mr,stop_name_hi,stop_lat,stop_lon,location_type,parent_station
+L1-VER,VER,Versova,वर्सोवा,वर्सोवा,19.1302520,72.8213775,1,
+L1-DNN,DNN,D. N. Nagar,डी. एन. नगर,डी. एन. नगर,19.1282920,72.8301934,1,
+L1-AZN,AZN,Azad Nagar,आझाद नगर,आज़ाद नगर,19.1269102,72.8376484,1,
+L1-AND,AND,Andheri,अंधेरी,अंधेरी,19.1205638,72.8488433,1,
+L1-WEH,WEH,Western Express Highway,पश्चिम द्रुतगती महामार्ग,,19.1158628,72.8564249,1,
+L1-CHK,CHK,Chakala - J.B. Nagar,चकाला - जे. बी. नगर,चकाला - जे. बी. नगर,19.1120359,72.8676218,1,
+L1-APR,APR,Airport Road,विमानतळ रस्ता,,19.1101350,72.8741686,1,
+L1-MRN,MRN,Marol Naka,मरोळ नाका,मरोल नाका,19.1081525,72.8794868,1,
+L1-SKN,SKN,Saki Naka,साकी नाका,साकी नाका,19.1035360,72.8879581,1,
+L1-ASL,ASL,Asalpha,असल्फा,,19.0964224,72.8948783,1,
+L1-JGN,JGN,Jagruti Nagar,जागृती नगर,,19.0925802,72.9019098,1,
+L1-GKP,GKP,Ghatkopar,घाटकोपर,,19.0867000,72.9080691,1,
+L1-VER-E,VER,Versova (to Ghatkopar),,,19.1302777,72.8213871,0,L1-VER
+L1-DNN-E,DNN,D. N. Nagar (to Ghatkopar),,,19.1281782,72.8308125,0,L1-DNN
+L1-AZN-E,AZN,Azad Nagar (to Ghatkopar),,,19.1268055,72.8382668,0,L1-AZN
+L1-AND-E,AND,Andheri (to Ghatkopar),,,19.1200415,72.8494816,0,L1-AND
+L1-WEH-E,WEH,Western Express Highway (to Ghatkopar),,,19.1155638,72.8569834,0,L1-WEH
+L1-CHK-E,CHK,Chakala - J.B. Nagar (to Ghatkopar),,,19.1119069,72.8682423,0,L1-CHK
+L1-APR-E,APR,Airport Road (to Ghatkopar),,,19.1099146,72.8747968,0,L1-APR
+L1-MRN-E,MRN,Marol Naka (to Ghatkopar),,,19.1079463,72.8801094,0,L1-MRN
+L1-SKN-E,SKN,Saki Naka (to Ghatkopar),,,19.1032172,72.8885094,0,L1-SKN
+L1-ASL-E,ASL,Asalpha (to Ghatkopar),,,19.0960972,72.8954130,0,L1-ASL
+L1-JGN-E,JGN,Jagruti Nagar (to Ghatkopar),,,19.0921714,72.9025996,0,L1-JGN
+L1-GKP-E,GKP,Ghatkopar (to Ghatkopar),,,19.0862860,72.9081226,0,L1-GKP
+L1-GKP-W,GKP,Ghatkopar (to Versova),,,19.0862832,72.9079859,0,L1-GKP
+L1-JGN-W,JGN,Jagruti Nagar (to Versova),,,19.0928803,72.9012758,0,L1-JGN
+L1-ASL-W,ASL,Asalpha (to Versova),,,19.0967391,72.8943260,0,L1-ASL
+L1-SKN-W,SKN,Saki Naka (to Versova),,,19.1038458,72.8874199,0,L1-SKN
+L1-MRN-W,MRN,Marol Naka (to Versova),,,19.1083663,72.8788727,0,L1-MRN
+L1-APR-W,APR,Airport Road (to Versova),,,19.1103264,72.8735321,0,L1-APR
+L1-CHK-W,CHK,Chakala - J.B. Nagar (to Versova),,,19.1121886,72.8670010,0,L1-CHK
+L1-WEH-W,WEH,Western Express Highway (to Versova),,,19.1161636,72.8558686,0,L1-WEH
+L1-AND-W,AND,Andheri (to Versova),,,19.1209139,72.8480322,0,L1-AND
+L1-AZN-W,AZN,Azad Nagar (to Versova),,,19.1270227,72.8370213,0,L1-AZN
+L1-DNN-W,DNN,D. N. Nagar (to Versova),,,19.1284058,72.8295743,0,L1-DNN
+L1-VER-W,VER,Versova (to Versova),,,19.1302339,72.8213762,0,L1-VER

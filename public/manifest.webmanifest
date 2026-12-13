@@ -1,0 +1,14 @@
+{
+  "name": "Mumbai Rail 3D (unofficial)",
+  "short_name": "Mumbai Rail",
+  "description": "Unofficial 3D map of Mumbai's metro with scheduled train positions, next-train times and a route planner.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F4F1",
+  "theme_color": "#F4F4F1",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+ "osm_extract": [
+  "osm_subway_1_2026-12-14.json"
+ ],
+ "timing_status": "APPROXIMATE. Built from first/last train and peak/off-peak frequency reported by third-party pages; no official stop-by-stop timetable was found (checked 2026-12-14).",
+ "sources": [
+  "https://metroeasy.com/india/mumbai-metro/",
+  "https://www.rustomjee.com/blog/mumbai-metro-line-1/"
+ ],
+ "display": {
+  "form": "elevated",
+  "deck": 12
+ },
+ "directions": {
+  "0": {
+   "shape_id": "L1-E",
+   "length_m": 11244,
+   "runtime_scale": 1.306,
+   "minutes": 21.0,
+   "stops": [
+    {
+     "stop_id": "L1-VER-E",
+     "code": "VER",
+     "name": "Versova",
+     "dist": 334.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-DNN-E",
+     "code": "DNN",
+     "name": "D. N. Nagar",
+     "dist": 1351.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-AZN-E",
+     "code": "AZN",
+     "name": "Azad Nagar",
+     "dist": 2151.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-AND-E",
+     "code": "AND",
+     "name": "Andheri",
+     "dist": 3586.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-WEH-E",
+     "code": "WEH",
+     "name": "Western Express Highway",
+     "dist": 4518.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-CHK-E",
+     "code": "CHK",
+     "name": "Chakala - J.B. Nagar",
+     "dist": 5782.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-APR-E",
+     "code": "APR",
+     "name": "Airport Road",
+     "dist": 6506.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-MRN-E",
+     "code": "MRN",
+     "name": "Marol Naka",
+     "dist": 7105.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-SKN-E",
+     "code": "SKN",
+     "name": "Saki Naka",
+     "dist": 8178.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-ASL-E",
+     "code": "ASL",
+     "name": "Asalpha",
+     "dist": 9269.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-JGN-E",
+     "code": "JGN",
+     "name": "Jagruti Nagar",
+     "dist": 10146.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-GKP-E",
+     "code": "GKP",
+     "name": "Ghatkopar",
+     "dist": 11232.3,
+     "offset": 0.0
+    }
+   ]
+  },
+  "1": {
+   "shape_id": "L1-W",
+   "length_m": 11233,
+   "runtime_scale": 1.306,
+   "minutes": 21.0,
+   "stops": [
+    {
+     "stop_id": "L1-GKP-W",
+     "code": "GKP",
+     "name": "Ghatkopar",
+     "dist": 11.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-JGN-W",
+     "code": "JGN",
+     "name": "Jagruti Nagar",
+     "dist": 1251.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-ASL-W",
+     "code": "ASL",
+     "name": "Asalpha",
+     "dist": 2103.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-SKN-W",
+     "code": "SKN",
+     "name": "Saki Naka",
+     "dist": 3193.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-MRN-W",
+     "code": "MRN",
+     "name": "Marol Naka",
+     "dist": 4269.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-APR-W",
+     "code": "APR",
+     "name": "Airport Road",
+     "dist": 4871.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-CHK-W",
+     "code": "CHK",
+     "name": "Chakala - J.B. Nagar",
+     "dist": 5588.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-WEH-W",
+     "code": "WEH",
+     "name": "Western Express Highway",
+     "dist": 6854.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-AND-W",
+     "code": "AND",
+     "name": "Andheri",
+     "dist": 7832.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-AZN-W",
+     "code": "AZN",
+     "name": "Azad Nagar",
+     "dist": 9217.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-DNN-W",
+     "code": "DNN",
+     "name": "D. N. Nagar",
+     "dist": 10017.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L1-VER-W",
+     "code": "VER",
+     "name": "Versova",
+     "dist": 10902.4,
+     "offset": 0.0
+    }
+   ]
+  }
+ }
+}

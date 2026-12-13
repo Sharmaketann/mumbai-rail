@@ -1,0 +1,46 @@
+[
+ {
+  "file": "line1.json",
+  "id": "L1",
+  "short": "1",
+  "name": "Blue Line: Versova – Ghatkopar",
+  "color": "#1E5EFF",
+  "textColor": "#FFFFFF",
+  "form": "elevated",
+  "deck": 12,
+  "version": "l1-approx-2026-12-14"
+ },
+ {
+  "file": "line2a.json",
+  "id": "L2A",
+  "short": "2A",
+  "name": "Yellow Line: Andheri West – Dahisar East",
+  "color": "#F2B705",
+  "textColor": "#16181D",
+  "form": "elevated",
+  "deck": 16,
+  "version": "l2a-approx-2026-12-14"
+ },
+ {
+  "file": "line7.json",
+  "id": "L7",
+  "short": "7",
+  "name": "Red Line: Gundavali – Dahisar East – Kashigaon (through to Line 9)",
+  "color": "#E5322D",
+  "textColor": "#FFFFFF",
+  "form": "elevated",
+  "deck": 20,
+  "version": "l7-approx-2026-12-14"
+ },
+ {
+  "file": "line3.json",
+  "id": "L3",
+  "short": "3",
+  "name": "Aqua Line: Aarey JVLR – Cuffe Parade",
+  "color": "#12B5B0",
+  "textColor": "#FFFFFF",
+  "form": "tunnel",
+  "deck": -18,
+  "version": "l3-approx-2026-12-14"
+ }
+]

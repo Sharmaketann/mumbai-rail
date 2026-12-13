@@ -1,0 +1,271 @@
+{
+ "osm_extract": [
+  "osm_subway_7_2026-12-14.json",
+  "osm_subway_9_2026-12-14.json"
+ ],
+ "timing_status": "APPROXIMATE. First train 05:50 and peak 5.5–6 / off-peak 8–10 min frequency from news reports of MMRDA's 8 Apr 2026 timetable. Last train 23:00 is ASSUMED (not found). Running times from a speed profile x 1.3, not published.",
+ "sources": [
+  "https://www.freepressjournal.in/mumbai/mmrda-unveils-new-metro-timetables-as-mumbai-crosses-100-km-network-second-only-to-delhi",
+  "https://www.lokmattimes.com/mumbai/mumbai-metro-timetable-updated-ahead-of-lines-9-2b-rollout-check-timings-and-new-schedule-here-a525"
+ ],
+ "display": {
+  "form": "elevated",
+  "deck": 20
+ },
+ "directions": {
+  "0": {
+   "shape_id": "L7-N",
+   "length_m": 19326,
+   "runtime_scale": 1.3,
+   "minutes": 34.1,
+   "stops": [
+    {
+     "stop_id": "L7-GUN-N",
+     "code": "GUN",
+     "name": "Gundavali",
+     "dist": 0.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-MOG-N",
+     "code": "MOG",
+     "name": "Mogra",
+     "dist": 1588.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-JOE-N",
+     "code": "JOE",
+     "name": "Jogeshwari (East)",
+     "dist": 3209.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-GOE-N",
+     "code": "GOE",
+     "name": "Goregaon (East)",
+     "dist": 4276.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-AAR-N",
+     "code": "AAR",
+     "name": "Aarey",
+     "dist": 6195.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-DIN-N",
+     "code": "DIN",
+     "name": "Dindoshi",
+     "dist": 7347.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-KUR-N",
+     "code": "KUR",
+     "name": "Kurar",
+     "dist": 8165.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-AKU-N",
+     "code": "AKU",
+     "name": "Akurli",
+     "dist": 9458.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-MAM-N",
+     "code": "MAM",
+     "name": "Mahindra & Mahindra",
+     "dist": 10138.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-MAG-N",
+     "code": "MAG",
+     "name": "Magathane",
+     "dist": 11830.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-DEV-N",
+     "code": "DEV",
+     "name": "Devipada",
+     "dist": 12677.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-RAU-N",
+     "code": "RAU",
+     "name": "Rashtriya Udyan",
+     "dist": 13835.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-OVA-N",
+     "code": "OVA",
+     "name": "Ovaripada",
+     "dist": 14768.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-DAE-N",
+     "code": "DAE",
+     "name": "Dahisar (East)",
+     "dist": 15677.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-PEG-N",
+     "code": "PEG",
+     "name": "Penkarpada Gaon",
+     "dist": 16919.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-MIR-N",
+     "code": "MIR",
+     "name": "Miragaon",
+     "dist": 18422.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-KAS-N",
+     "code": "KAS",
+     "name": "Kashigaon",
+     "dist": 19326.4,
+     "offset": 0.0
+    }
+   ]
+  },
+  "1": {
+   "shape_id": "L7-S",
+   "length_m": 19346,
+   "runtime_scale": 1.3,
+   "minutes": 34.1,
+   "stops": [
+    {
+     "stop_id": "L7-KAS-S",
+     "code": "KAS",
+     "name": "Kashigaon",
+     "dist": 0.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-MIR-S",
+     "code": "MIR",
+     "name": "Miragaon",
+     "dist": 917.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-PEG-S",
+     "code": "PEG",
+     "name": "Penkarpada Gaon",
+     "dist": 2416.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-DAE-S",
+     "code": "DAE",
+     "name": "Dahisar (East)",
+     "dist": 3576.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-OVA-S",
+     "code": "OVA",
+     "name": "Ovaripada",
+     "dist": 4576.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-RAU-S",
+     "code": "RAU",
+     "name": "Rashtriya Udyan",
+     "dist": 5511.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-DEV-S",
+     "code": "DEV",
+     "name": "Devipada",
+     "dist": 6670.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-MAG-S",
+     "code": "MAG",
+     "name": "Magathane",
+     "dist": 7517.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-MAM-S",
+     "code": "MAM",
+     "name": "Mahindra & Mahindra",
+     "dist": 9203.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-AKU-S",
+     "code": "AKU",
+     "name": "Akurli",
+     "dist": 9886.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-KUR-S",
+     "code": "KUR",
+     "name": "Kurar",
+     "dist": 11180.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-DIN-S",
+     "code": "DIN",
+     "name": "Dindoshi",
+     "dist": 11998.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-AAR-S",
+     "code": "AAR",
+     "name": "Aarey",
+     "dist": 13149.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-GOE-S",
+     "code": "GOE",
+     "name": "Goregaon (East)",
+     "dist": 15068.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-JOE-S",
+     "code": "JOE",
+     "name": "Jogeshwari (East)",
+     "dist": 16135.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-MOG-S",
+     "code": "MOG",
+     "name": "Mogra",
+     "dist": 17757.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L7-GUN-S",
+     "code": "GUN",
+     "name": "Gundavali",
+     "dist": 19345.8,
+     "offset": 0.0
+    }
+   ]
+  }
+ }
+}

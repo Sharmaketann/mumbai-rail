@@ -1,0 +1,52 @@
+stop_id,stop_code,stop_name,stop_name_mr,stop_name_hi,stop_lat,stop_lon,location_type,parent_station
+L7-GUN,GUN,Gundavali,गुंदवली,गुंदावली,19.1145125,72.8551556,1,
+L7-MOG,MOG,Mogra,मोगरा,,19.1284364,72.8554558,1,
+L7-JOE,JOE,Jogeshwari (East),जोगेश्वरी (पूर्व),,19.1429455,72.8551850,1,
+L7-GOE,GOE,Goregaon (East),गोरेगाव (पूर्व),गोरेगाँव (पूर्व),19.1524492,72.8565966,1,
+L7-AAR,AAR,Aarey,आरे रोड जंक्शन,आरे रोड जंक्शन,19.1693242,72.8587918,1,
+L7-DIN,DIN,Dindoshi,दिंडोशी,दिंडोशी,19.1797579,72.8582976,1,
+L7-KUR,KUR,Kurar,कुरार,कुरार,19.1872999,72.8584547,1,
+L7-AKU,AKU,Akurli,आकुर्ली,,19.1981585,72.8604905,1,
+L7-MAM,MAM,Mahindra & Mahindra,पोइसर,,19.2037713,72.8633227,1,
+L7-MAG,MAG,Magathane,मगाठाणे,,19.2167968,72.8668012,1,
+L7-DEV,DEV,Devipada,देवीपाडा,,19.2240357,72.8643251,1,
+L7-RAU,RAU,Rashtriya Udyan,राष्ट्रीय उद्यान,राष्ट्रीय उद्यान,19.2346141,72.8631372,1,
+L7-OVA,OVA,Ovaripada,ओवरीपाडा,ओवरीपाड़ा,19.2431487,72.8641377,1,
+L7-DAE,DAE,Dahisar (East),दहिसर (पूर्व),,19.2506981,72.8666664,1,
+L7-PEG,PEG,Penkarpada Gaon,पेणकरपाडा गाव,,19.2597264,72.8724859,1,
+L7-MIR,MIR,Miragaon,मिरागाव,,19.2710068,72.8806976,1,
+L7-KAS,KAS,Kashigaon,काशिगाव,,19.2776661,72.8802398,1,
+L7-GUN-N,GUN,Gundavali (to Kashigaon),,,19.1145088,72.8551766,0,L7-GUN
+L7-MOG-N,MOG,Mogra (to Kashigaon),,,19.1284481,72.8554647,0,L7-MOG
+L7-JOE-N,JOE,Jogeshwari (East) (to Kashigaon),,,19.1429335,72.8552066,0,L7-JOE
+L7-GOE-N,GOE,Goregaon (East) (to Kashigaon),,,19.1524116,72.8566221,0,L7-GOE
+L7-AAR-N,AAR,Aarey (to Kashigaon),,,19.1695334,72.8588365,0,L7-AAR
+L7-DIN-N,DIN,Dindoshi (to Kashigaon),,,19.1797568,72.8583213,0,L7-DIN
+L7-KUR-N,KUR,Kurar (to Kashigaon),,,19.1871009,72.8585400,0,L7-KUR
+L7-AKU-N,AKU,Akurli (to Kashigaon),,,19.1983142,72.8606474,0,L7-AKU
+L7-MAM-N,MAM,Mahindra & Mahindra (to Kashigaon),,,19.2037581,72.8633393,0,L7-MAM
+L7-MAG-N,MAG,Magathane (to Kashigaon),,,19.2171256,72.8667972,0,L7-MAG
+L7-DEV-N,DEV,Devipada (to Kashigaon),,,19.2243417,72.8642266,0,L7-DEV
+L7-RAU-N,RAU,Rashtriya Udyan (to Kashigaon),,,19.2346163,72.8631591,0,L7-RAU
+L7-OVA-N,OVA,Ovaripada (to Kashigaon),,,19.2429398,72.8641964,0,L7-OVA
+L7-DAE-N,DAE,Dahisar (East) (to Kashigaon),,,19.2506163,72.8666591,0,L7-DAE
+L7-PEG-N,PEG,Penkarpada Gaon (to Kashigaon),,,19.2600964,72.8726181,0,L7-PEG
+L7-MIR-N,MIR,Miragaon (to Kashigaon),,,19.2710156,72.8806675,0,L7-MIR
+L7-KAS-N,KAS,Kashigaon (to Kashigaon),,,19.2776348,72.8802429,0,L7-KAS
+L7-KAS-S,KAS,Kashigaon (to Gundavali),,,19.2776864,72.8802725,0,L7-KAS
+L7-MIR-S,MIR,Miragaon (to Gundavali),,,19.2709805,72.8806852,0,L7-MIR
+L7-PEG-S,PEG,Penkarpada Gaon (to Gundavali),,,19.2600826,72.8726532,0,L7-PEG
+L7-DAE-S,DAE,Dahisar (East) (to Gundavali),,,19.2509515,72.8673967,0,L7-DAE
+L7-OVA-S,OVA,Ovaripada (to Gundavali),,,19.2429466,72.8641494,0,L7-OVA
+L7-RAU-S,RAU,Rashtriya Udyan (to Gundavali),,,19.2346155,72.8631115,0,L7-RAU
+L7-DEV-S,DEV,Devipada (to Gundavali),,,19.2243339,72.8641920,0,L7-DEV
+L7-MAG-S,MAG,Magathane (to Gundavali),,,19.2171116,72.8667520,0,L7-MAG
+L7-MAM-S,MAM,Mahindra & Mahindra (to Gundavali),,,19.2037886,72.8633044,0,L7-MAM
+L7-AKU-S,AKU,Akurli (to Gundavali),,,19.1983229,72.8606007,0,L7-AKU
+L7-KUR-S,KUR,Kurar (to Gundavali),,,19.1871005,72.8584924,0,L7-KUR
+L7-DIN-S,DIN,Dindoshi (to Gundavali),,,19.1797562,72.8582737,0,L7-DIN
+L7-AAR-S,AAR,Aarey (to Gundavali),,,19.1695389,72.8587902,0,L7-AAR
+L7-GOE-S,GOE,Goregaon (East) (to Gundavali),,,19.1524194,72.8565586,0,L7-GOE
+L7-JOE-S,JOE,Jogeshwari (East) (to Gundavali),,,19.1429467,72.8551559,0,L7-JOE
+L7-MOG-S,MOG,Mogra (to Gundavali),,,19.1284504,72.8554211,0,L7-MOG
+L7-GUN-S,GUN,Gundavali (to Gundavali),,,19.1145184,72.8551326,0,L7-GUN

@@ -1,0 +1,410 @@
+{
+ "osm_extract": [
+  "osm_subway_3_2026-12-14.json"
+ ],
+ "timing_status": "APPROXIMATE. First 05:55 and last 22:30 from both ends from news reports; ~337 trips/day implies ~5 min peak and ~8 min off-peak. Running times from a speed profile x 1.3, not published.",
+ "sources": [
+  "https://www.freepressjournal.in/mumbai/mumbai-metro-3-aqua-line-to-run-as-per-revised-timings-from-today-1st-train-to-depart-at-555-am-now-worli-to-cuffe-parade-stretch-opening-soon",
+  "https://theprint.in/india/46-trips-added-to-mumbais-metro-line-3-daily-services-now-reach-337/3089676/"
+ ],
+ "display": {
+  "form": "tunnel",
+  "deck": -18
+ },
+ "directions": {
+  "0": {
+   "shape_id": "L3-S",
+   "length_m": 32991,
+   "runtime_scale": 1.3,
+   "minutes": 56.9,
+   "stops": [
+    {
+     "stop_id": "L3-AAJ-S",
+     "code": "AAJ",
+     "name": "Aarey JVLR",
+     "dist": 0.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SEE-S",
+     "code": "SEE",
+     "name": "SEEPZ",
+     "dist": 1514.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-MIA-S",
+     "code": "MIA",
+     "name": "MIDC - Andheri",
+     "dist": 2751.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-MAN-S",
+     "code": "MAN",
+     "name": "Marol Naka",
+     "dist": 3977.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CIT-S",
+     "code": "CIT",
+     "name": "CSMIA International T2",
+     "dist": 5003.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SAR-S",
+     "code": "SAR",
+     "name": "Sahar Road",
+     "dist": 5944.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CSD-S",
+     "code": "CSD",
+     "name": "CSMIA Domestic",
+     "dist": 7789.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SAN-S",
+     "code": "SAN",
+     "name": "Santacruz",
+     "dist": 9742.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-BAC-S",
+     "code": "BAC",
+     "name": "Bandra Colony",
+     "dist": 10861.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-BKC-S",
+     "code": "BKC",
+     "name": "Bandra Kurla Complex (BKC)",
+     "dist": 12005.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-DHA-S",
+     "code": "DHA",
+     "name": "Dharavi",
+     "dist": 13961.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SDM-S",
+     "code": "SDM",
+     "name": "Shitala Devi Mandir",
+     "dist": 15414.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-DAD-S",
+     "code": "DAD",
+     "name": "Dadar",
+     "dist": 17156.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SIT-S",
+     "code": "SIT",
+     "name": "Siddhivinayak Temple",
+     "dist": 18532.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-WOR-S",
+     "code": "WOR",
+     "name": "Worli",
+     "dist": 20072.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-AAC-S",
+     "code": "AAC",
+     "name": "Acharya Atre Chowk",
+     "dist": 21390.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SCM-S",
+     "code": "SCM",
+     "name": "Science Museum",
+     "dist": 22250.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-MAH-S",
+     "code": "MAH",
+     "name": "Mahalaxmi",
+     "dist": 23699.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-JSS-S",
+     "code": "JSS",
+     "name": "Jagannath Shankar Sheth Metro",
+     "dist": 24856.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-GRR-S",
+     "code": "GRR",
+     "name": "Grant Road",
+     "dist": 25680.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-GIR-S",
+     "code": "GIR",
+     "name": "Girgaon",
+     "dist": 27120.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-KAL-S",
+     "code": "KAL",
+     "name": "Kalbadevi",
+     "dist": 27953.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CSM-S",
+     "code": "CSM",
+     "name": "Chhatrapati Shivaji Maharaj Terminus",
+     "dist": 28745.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-HUC-S",
+     "code": "HUC",
+     "name": "Hutatma Chowk",
+     "dist": 29663.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CHU-S",
+     "code": "CHU",
+     "name": "Churchgate",
+     "dist": 30390.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-VIB-S",
+     "code": "VIB",
+     "name": "Vidhan Bhavan",
+     "dist": 31215.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CUP-S",
+     "code": "CUP",
+     "name": "Cuffe Parade",
+     "dist": 32690.5,
+     "offset": 0.0
+    }
+   ]
+  },
+  "1": {
+   "shape_id": "L3-N",
+   "length_m": 32993,
+   "runtime_scale": 1.3,
+   "minutes": 56.9,
+   "stops": [
+    {
+     "stop_id": "L3-CUP-N",
+     "code": "CUP",
+     "name": "Cuffe Parade",
+     "dist": 299.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-VIB-N",
+     "code": "VIB",
+     "name": "Vidhan Bhavan",
+     "dist": 1767.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CHU-N",
+     "code": "CHU",
+     "name": "Churchgate",
+     "dist": 2598.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-HUC-N",
+     "code": "HUC",
+     "name": "Hutatma Chowk",
+     "dist": 3327.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CSM-N",
+     "code": "CSM",
+     "name": "Chhatrapati Shivaji Maharaj Terminus",
+     "dist": 4234.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-KAL-N",
+     "code": "KAL",
+     "name": "Kalbadevi",
+     "dist": 5028.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-GIR-N",
+     "code": "GIR",
+     "name": "Girgaon",
+     "dist": 5861.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-GRR-N",
+     "code": "GRR",
+     "name": "Grant Road",
+     "dist": 7307.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-JSS-N",
+     "code": "JSS",
+     "name": "Jagannath Shankar Sheth Metro",
+     "dist": 8131.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-MAH-N",
+     "code": "MAH",
+     "name": "Mahalaxmi",
+     "dist": 9289.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SCM-N",
+     "code": "SCM",
+     "name": "Science Museum",
+     "dist": 10731.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-AAC-N",
+     "code": "AAC",
+     "name": "Acharya Atre Chowk",
+     "dist": 11593.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-WOR-N",
+     "code": "WOR",
+     "name": "Worli",
+     "dist": 12916.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SIT-N",
+     "code": "SIT",
+     "name": "Siddhivinayak Temple",
+     "dist": 14547.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-DAD-N",
+     "code": "DAD",
+     "name": "Dadar",
+     "dist": 15900.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SDM-N",
+     "code": "SDM",
+     "name": "Shitala Devi Mandir",
+     "dist": 17615.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-DHA-N",
+     "code": "DHA",
+     "name": "Dharavi",
+     "dist": 19104.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-BKC-N",
+     "code": "BKC",
+     "name": "Bandra Kurla Complex (BKC)",
+     "dist": 21088.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-BAC-N",
+     "code": "BAC",
+     "name": "Bandra Colony",
+     "dist": 22255.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SAN-N",
+     "code": "SAN",
+     "name": "Santacruz",
+     "dist": 23338.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CSD-N",
+     "code": "CSD",
+     "name": "CSMIA Domestic",
+     "dist": 25327.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SAR-N",
+     "code": "SAR",
+     "name": "Sahar Road",
+     "dist": 27151.5,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-CIT-N",
+     "code": "CIT",
+     "name": "CSMIA International T2",
+     "dist": 28164.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-MAN-N",
+     "code": "MAN",
+     "name": "Marol Naka",
+     "dist": 29110.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-MIA-N",
+     "code": "MIA",
+     "name": "MIDC - Andheri",
+     "dist": 30327.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-SEE-N",
+     "code": "SEE",
+     "name": "SEEPZ",
+     "dist": 31584.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L3-AAJ-N",
+     "code": "AAJ",
+     "name": "Aarey JVLR",
+     "dist": 32992.8,
+     "offset": 0.0
+    }
+   ]
+  }
+ }
+}

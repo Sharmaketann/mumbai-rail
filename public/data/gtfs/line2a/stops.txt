@@ -1,0 +1,52 @@
+stop_id,stop_code,stop_name,stop_name_mr,stop_name_hi,stop_lat,stop_lon,location_type,parent_station
+L2A-ANW,ANW,Andheri (West),अंधेरी (पश्चिम),अंधेरी (पूर्व),19.1291337,72.8314307,1,
+L2A-LOO,LOO,Lower Oshiwara,लोअर ओशिवरा,लोअर ओशिवरा,19.1406979,72.8317139,1,
+L2A-OSH,OSH,Oshiwara,ओशिवारा,ओशिवारा,19.1460351,72.8339520,1,
+L2A-GOW,GOW,Goregaon (West),गोरेगाँव (पश्चिम),गोरेगाँव (पश्चिम),19.1530241,72.8356664,1,
+L2A-BAN,BAN,Bangur Nagar,बांगुर नगर,बांगुर नगर,19.1624723,72.8348708,1,
+L2A-LOM,LOM,Lower Malad,लोअर मालाड,,19.1730984,72.8364801,1,
+L2A-MAW,MAW,Malad West,मालाड (पश्चिम),,19.1852851,72.8358611,1,
+L2A-VMC,VMC,Valnai-Meeth Chowky,वळनई-मीठ चौकी,,19.1968293,72.8337752,1,
+L2A-DAH,DAH,Dahanukarwadi,डहाणूकरवाडी,,19.2062315,72.8348068,1,
+L2A-KAW,KAW,Kandivali (West),कांदिवली (पश्चिम),,19.2140036,72.8373054,1,
+L2A-SHI,SHI,Shimpoli,शिंपोली,शिम्पोली,19.2228332,72.8409432,1,
+L2A-BOW,BOW,Borivali (West),बोरिवली (पश्चिम),,19.2313925,72.8408607,1,
+L2A-EKS,EKS,Eksar,एकसर,,19.2403773,72.8434456,1,
+L2A-MIC,MIC,Mandapeshwar - I.C. Colony,मंडपेश्वर - आय.सी. कॉलनी,,19.2495856,72.8458001,1,
+L2A-RUS,RUS,Rushi Sankul,कांदरपाडा,,19.2566337,72.8505040,1,
+L2A-ANN,ANN,Anand Nagar,आनंद नगर,,19.2572087,72.8663486,1,
+L2A-DAE,DAE,Dahisar (East),दहिसर (पूर्व),,19.2517331,72.8673322,1,
+L2A-ANW-N,ANW,Andheri (West) (to Dahisar East),,,19.1291800,72.8314255,0,L2A-ANW
+L2A-LOO-N,LOO,Lower Oshiwara (to Dahisar East),,,19.1407214,72.8316872,0,L2A-LOO
+L2A-OSH-N,OSH,Oshiwara (to Dahisar East),,,19.1460554,72.8339507,0,L2A-OSH
+L2A-GOW-N,GOW,Goregaon (West) (to Dahisar East),,,19.1530229,72.8356937,0,L2A-GOW
+L2A-BAN-N,BAN,Bangur Nagar (to Dahisar East),,,19.1628720,72.8348362,0,L2A-BAN
+L2A-LOM-N,LOM,Lower Malad (to Dahisar East),,,19.1731074,72.8364530,0,L2A-LOM
+L2A-MAW-N,MAW,Malad West (to Dahisar East),,,19.1852856,72.8358330,0,L2A-MAW
+L2A-VMC-N,VMC,Valnai-Meeth Chowky (to Dahisar East),,,19.1968248,72.8337902,0,L2A-VMC
+L2A-DAH-N,DAH,Dahanukarwadi (to Dahisar East),,,19.2062112,72.8347765,0,L2A-DAH
+L2A-KAW-N,KAW,Kandivali (West) (to Dahisar East),,,19.2140139,72.8372919,0,L2A-KAW
+L2A-SHI-N,SHI,Shimpoli (to Dahisar East),,,19.2228316,72.8409195,0,L2A-SHI
+L2A-BOW-N,BOW,Borivali (West) (to Dahisar East),,,19.2313901,72.8408398,0,L2A-BOW
+L2A-EKS-N,EKS,Eksar (to Dahisar East),,,19.2404402,72.8434822,0,L2A-EKS
+L2A-MIC-N,MIC,Mandapeshwar - I.C. Colony (to Dahisar East),,,19.2495828,72.8457144,0,L2A-MIC
+L2A-RUS-N,RUS,Rushi Sankul (to Dahisar East),,,19.2566384,72.8506245,0,L2A-RUS
+L2A-ANN-N,ANN,Anand Nagar (to Dahisar East),,,19.2572888,72.8660022,0,L2A-ANN
+L2A-DAE-N,DAE,Dahisar (East) (to Dahisar East),,,19.2515609,72.8673639,0,L2A-DAE
+L2A-DAE-S,DAE,Dahisar (East) (to Andheri West),,,19.2515778,72.8673167,0,L2A-DAE
+L2A-ANN-S,ANN,Anand Nagar (to Andheri West),,,19.2572425,72.8659898,0,L2A-ANN
+L2A-RUS-S,RUS,Rushi Sankul (to Andheri West),,,19.2565999,72.8506506,0,L2A-RUS
+L2A-MIC-S,MIC,Mandapeshwar - I.C. Colony (to Andheri West),,,19.2495764,72.8457622,0,L2A-MIC
+L2A-EKS-S,EKS,Eksar (to Andheri West),,,19.2404056,72.8435232,0,L2A-EKS
+L2A-BOW-S,BOW,Borivali (West) (to Andheri West),,,19.2313940,72.8408834,0,L2A-BOW
+L2A-SHI-S,SHI,Shimpoli (to Andheri West),,,19.2228328,72.8409631,0,L2A-SHI
+L2A-KAW-S,KAW,Kandivali (West) (to Andheri West),,,19.2139829,72.8373300,0,L2A-KAW
+L2A-DAH-S,DAH,Dahanukarwadi (to Andheri West),,,19.2062019,72.8348247,0,L2A-DAH
+L2A-VMC-S,VMC,Valnai-Meeth Chowky (to Andheri West),,,19.1968218,72.8338323,0,L2A-VMC
+L2A-MAW-S,MAW,Malad West (to Andheri West),,,19.1852866,72.8358752,0,L2A-MAW
+L2A-LOM-S,LOM,Lower Malad (to Andheri West),,,19.1730936,72.8364927,0,L2A-LOM
+L2A-BAN-S,BAN,Bangur Nagar (to Andheri West),,,19.1617464,72.8348882,0,L2A-BAN
+L2A-GOW-S,GOW,Goregaon (West) (to Andheri West),,,19.1530287,72.8357355,0,L2A-GOW
+L2A-OSH-S,OSH,Oshiwara (to Andheri West),,,19.1460157,72.8339547,0,L2A-OSH
+L2A-LOO-S,LOO,Lower Oshiwara (to Andheri West),,,19.1407248,72.8317293,0,L2A-LOO
+L2A-ANW-S,ANW,Andheri (West) (to Andheri West),,,19.1291714,72.8314667,0,L2A-ANW

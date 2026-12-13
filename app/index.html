@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F4F4F1" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>Mumbai Rail 3D</title>
+    <meta name="description" content="Unofficial 3D map of Mumbai's trains with scheduled positions and next-train times." />
+  </head>
+  <body>
+    <main id="main" aria-label="Train map">
+      <div id="map" role="region" aria-label="3D map of Mumbai's metro lines with scheduled train positions. Use the Stations list for the same information as text."></div>
+      <div id="labels" aria-hidden="true"></div>
+    </main>
+
+    <header class="bar">
+      <div class="brand"><span class="dot" aria-hidden="true"></span><b>Mumbai Rail 3D</b><span id="clock" class="clock">--:--</span><span class="ist">IST</span></div>
+      <div id="simTime" class="sim" role="status" hidden><span id="simText">Simulated time</span> <button id="goLive" type="button">Back to live</button></div>
+      <div id="closed" class="closed" role="status" hidden></div>
+      <div class="bar-btns">
+        <button id="listBtn" class="pillbtn" type="button" aria-expanded="false" aria-controls="list">Stations<span class="wide"> &amp; transfers</span></button>
+        <button id="helpBtn" class="round sm" type="button" aria-expanded="false" aria-controls="help" aria-label="About this map">?</button>
+      </div>
+    </header>
+
+    <nav class="tools" aria-label="Map controls">
+      <div class="seg" role="group" aria-label="View">
+        <button id="v3d" type="button" aria-pressed="true">3D</button>
+        <button id="v2d" type="button" aria-pressed="false">2D</button>
+      </div>
+      <button id="home" class="round" type="button" aria-label="Back to Andheri" title="Back to Andheri">⌂</button>
+      <button id="theme" class="round" type="button" aria-label="Switch day or night" title="Day / night">☾</button>
+    </nav>
+
+    <section id="card" class="card" aria-live="polite" aria-label="Station" hidden>
+      <div class="grip" aria-hidden="true"></div>
+      <div class="card-head">
+        <div>
+          <h1 id="cName">Andheri</h1>
+          <p id="cSub" class="sub"></p>
+        </div>
+        <span id="cCode" class="code"></span>
+      </div>
+      <div id="cDirs" class="dirs"></div>
+      <div class="actions">
+        <button id="boardBtn" class="primary" type="button">I'm on board</button>
+        <button id="routeBtn" type="button" aria-controls="route">Plan route</button>
+      </div>
+      <div id="boardPick" class="pick" hidden></div>
+      <p id="cNote" class="note"></p>
+      <div class="stepper">
+        <button id="prev" type="button">← <span id="prevName"></span></button>
+        <button id="next" type="button"><span id="nextName"></span> →</button>
+      </div>
+    </section>
+
+    <div id="strip" class="strip" role="status" hidden>
+      <div class="strip-main">
+        <span class="line-badge" id="sLine">1</span>
+        <div>
+          <b id="sTitle">On board → Ghatkopar</b>
+          <p id="sNext" class="strip-sub"></p>
+        </div>
+      </div>
+      <button id="sExit" type="button">Exit</button>
+    </div>
+
+    <aside id="list" class="panel" hidden aria-label="Stations and transfers">
+      <div class="panel-head">
+        <h2>Stations &amp; transfers</h2>
+        <button id="listClose" class="round sm" type="button" aria-label="Close">✕</button>
+      </div>
+      <input id="q" type="search" placeholder="Search a station" aria-label="Search stations" autocomplete="off" />
+      <p class="panel-line"><span class="line-badge">1</span> Line 1 · Blue Line · Versova – Ghatkopar</p>
+      <ol id="listItems" class="stations"></ol>
+      <p class="panel-note">More lines are added in later phases. Times are approximate.</p>
+    </aside>
+
+    <aside id="route" class="panel" hidden aria-label="Plan a route">
+      <div class="panel-head">
+        <h2>Plan a route</h2>
+        <button id="routeClose" class="round sm" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="routeForm" class="route-form" autocomplete="off">
+        <label for="rFrom">From</label>
+        <input id="rFrom" list="stationNames" placeholder="Station" />
+        <button id="rSwap" class="round sm" type="button" aria-label="Swap from and to">⇅</button>
+        <label for="rTo">To</label>
+        <input id="rTo" list="stationNames" placeholder="Where to?" />
+        <button id="rGo" class="go" type="submit">Show routes</button>
+      </form>
+      <datalist id="stationNames"></datalist>
+      <p id="rMsg" class="panel-note"></p>
+      <ol id="rResults" class="journeys"></ol>
+      <p class="panel-note">Leaving now, by the approximate timetable. All metro trains are air-conditioned. Walking time at interchanges is estimated from distance.</p>
+      <button id="rClear" class="clear" type="button" hidden>Clear route from map</button>
+    </aside>
+
+    <aside id="help" class="panel" hidden aria-label="About this map">
+      <div class="panel-head">
+        <h2>About this map</h2>
+        <button id="helpClose" class="round sm" type="button" aria-label="Close">✕</button>
+      </div>
+      <p><b>Unofficial.</b> Not affiliated with Indian Railways, Western Railway, Central Railway, MMRDA, MMRCL or Mumbai Metro One.</p>
+      <p><b>Scheduled, not live.</b> Trains are placed where the timetable says they should be. Metro Line 1 has no published stop-by-stop timetable, so its times are approximate: built from first and last trains and how often trains run. Check official sources before you travel.</p>
+      <p><b>Keys:</b> ← → move between stations · Esc closes panels or stops following a train.</p>
+      <p id="helpData" class="panel-note"></p>
+      <p class="panel-note">Map data © OpenStreetMap contributors (ODbL). Tiles by OpenFreeMap.</p>
+    </aside>
+
+    <div id="offline" class="offline" role="status" hidden></div>
+
+    <footer class="foot">
+      <span class="badge">Unofficial</span> Scheduled, approximate times, not live ·
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> ·
+      <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>
+    </footer>
+
+    <div id="boot" class="boot" role="status">Loading map…</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

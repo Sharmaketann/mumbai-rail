@@ -1,0 +1,270 @@
+{
+ "osm_extract": [
+  "osm_subway_2_2026-12-14.json"
+ ],
+ "timing_status": "APPROXIMATE. First train 05:50 and peak 5.5–6 / off-peak 8–10 min frequency from news reports of MMRDA's 8 Apr 2026 timetable. Last train 23:00 is ASSUMED (not found). Running times from a speed profile x 1.3, not published.",
+ "sources": [
+  "https://www.freepressjournal.in/mumbai/mmrda-unveils-new-metro-timetables-as-mumbai-crosses-100-km-network-second-only-to-delhi",
+  "https://www.lokmattimes.com/mumbai/mumbai-metro-timetable-updated-ahead-of-lines-9-2b-rollout-check-timings-and-new-schedule-here-a525"
+ ],
+ "display": {
+  "form": "elevated",
+  "deck": 16
+ },
+ "directions": {
+  "0": {
+   "shape_id": "L2A-N",
+   "length_m": 17763,
+   "runtime_scale": 1.3,
+   "minutes": 32.5,
+   "stops": [
+    {
+     "stop_id": "L2A-ANW-N",
+     "code": "ANW",
+     "name": "Andheri (West)",
+     "dist": 0.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-LOO-N",
+     "code": "LOO",
+     "name": "Lower Oshiwara",
+     "dist": 1295.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-OSH-N",
+     "code": "OSH",
+     "name": "Oshiwara",
+     "dist": 2101.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-GOW-N",
+     "code": "GOW",
+     "name": "Goregaon (West)",
+     "dist": 3087.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-BAN-N",
+     "code": "BAN",
+     "name": "Bangur Nagar",
+     "dist": 4191.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-LOM-N",
+     "code": "LOM",
+     "name": "Lower Malad",
+     "dist": 5349.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-MAW-N",
+     "code": "MAW",
+     "name": "Malad West",
+     "dist": 6730.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-VMC-N",
+     "code": "VMC",
+     "name": "Valnai-Meeth Chowky",
+     "dist": 8042.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-DAH-N",
+     "code": "DAH",
+     "name": "Dahanukarwadi",
+     "dist": 9095.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-KAW-N",
+     "code": "KAW",
+     "name": "Kandivali (West)",
+     "dist": 10016.7,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-SHI-N",
+     "code": "SHI",
+     "name": "Shimpoli",
+     "dist": 11110.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-BOW-N",
+     "code": "BOW",
+     "name": "Borivali (West)",
+     "dist": 12063.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-EKS-N",
+     "code": "EKS",
+     "name": "Eksar",
+     "dist": 13160.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-MIC-N",
+     "code": "MIC",
+     "name": "Mandapeshwar - I.C. Colony",
+     "dist": 14238.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-RUS-N",
+     "code": "RUS",
+     "name": "Rushi Sankul",
+     "dist": 15196.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-ANN-N",
+     "code": "ANN",
+     "name": "Anand Nagar",
+     "dist": 16886.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-DAE-N",
+     "code": "DAE",
+     "name": "Dahisar (East)",
+     "dist": 17762.9,
+     "offset": 0.0
+    }
+   ]
+  },
+  "1": {
+   "shape_id": "L2A-S",
+   "length_m": 17744,
+   "runtime_scale": 1.3,
+   "minutes": 32.5,
+   "stops": [
+    {
+     "stop_id": "L2A-DAE-S",
+     "code": "DAE",
+     "name": "Dahisar (East)",
+     "dist": 0.0,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-ANN-S",
+     "code": "ANN",
+     "name": "Anand Nagar",
+     "dist": 865.6,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-RUS-S",
+     "code": "RUS",
+     "name": "Rushi Sankul",
+     "dist": 2551.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-MIC-S",
+     "code": "MIC",
+     "name": "Mandapeshwar - I.C. Colony",
+     "dist": 3505.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-EKS-S",
+     "code": "EKS",
+     "name": "Eksar",
+     "dist": 4586.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-BOW-S",
+     "code": "BOW",
+     "name": "Borivali (West)",
+     "dist": 5678.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-SHI-S",
+     "code": "SHI",
+     "name": "Shimpoli",
+     "dist": 6632.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-KAW-S",
+     "code": "KAW",
+     "name": "Kandivali (West)",
+     "dist": 7730.1,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-DAH-S",
+     "code": "DAH",
+     "name": "Dahanukarwadi",
+     "dist": 8649.2,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-VMC-S",
+     "code": "VMC",
+     "name": "Valnai-Meeth Chowky",
+     "dist": 9700.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-MAW-S",
+     "code": "MAW",
+     "name": "Malad West",
+     "dist": 11013.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-LOM-S",
+     "code": "LOM",
+     "name": "Lower Malad",
+     "dist": 12395.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-BAN-S",
+     "code": "BAN",
+     "name": "Bangur Nagar",
+     "dist": 13677.4,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-GOW-S",
+     "code": "GOW",
+     "name": "Goregaon (West)",
+     "dist": 14654.9,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-OSH-S",
+     "code": "OSH",
+     "name": "Oshiwara",
+     "dist": 15648.8,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-LOO-S",
+     "code": "LOO",
+     "name": "Lower Oshiwara",
+     "dist": 16447.3,
+     "offset": 0.0
+    },
+    {
+     "stop_id": "L2A-ANW-S",
+     "code": "ANW",
+     "name": "Andheri (West)",
+     "dist": 17744.4,
+     "offset": 0.0
+    }
+   ]
+  }
+ }
+}

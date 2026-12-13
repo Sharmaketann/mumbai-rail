@@ -1,0 +1,85 @@
+{
+  "line": "L2A",
+  "osm_route": "subway",
+  "osm_refs": [
+    "2"
+  ],
+  "agency": {
+    "agency_id": "MMMOCL",
+    "agency_name": "Maha Mumbai Metro Operation Corporation",
+    "agency_url": "https://mmrda.maharashtra.gov.in/",
+    "agency_timezone": "Asia/Kolkata",
+    "agency_lang": "en"
+  },
+  "route": {
+    "route_id": "L2A",
+    "route_short_name": "2A",
+    "route_long_name": "Yellow Line: Andheri West – Dahisar East",
+    "route_type": 1,
+    "route_color": "F2B705",
+    "route_text_color": "16181D"
+  },
+  "directions": {
+    "0": {
+      "osm_name_contains": "Line 2 (Andheri West → Dahisar (East))",
+      "headsign": "Dahisar East",
+      "suffix": "N"
+    },
+    "1": {
+      "osm_name_contains": "Line 2 (Dahisar (East) → Andheri West)",
+      "headsign": "Andheri West",
+      "suffix": "S"
+    }
+  },
+  "timing": {
+    "_status": "APPROXIMATE. First train 05:50 and peak 5.5–6 / off-peak 8–10 min frequency from news reports of MMRDA's 8 Apr 2026 timetable. Last train 23:00 is ASSUMED (not found). Running times from a speed profile x 1.3, not published.",
+    "sources": [
+      "https://www.freepressjournal.in/mumbai/mmrda-unveils-new-metro-timetables-as-mumbai-crosses-100-km-network-second-only-to-delhi",
+      "https://www.lokmattimes.com/mumbai/mumbai-metro-timetable-updated-ahead-of-lines-9-2b-rollout-check-timings-and-new-schedule-here-a525"
+    ],
+    "dwell_seconds": 30,
+    "runtime_factor": 1.3,
+    "first_departure": {
+      "0": "05:50",
+      "1": "05:50"
+    },
+    "last_departure": {
+      "0": "23:00",
+      "1": "23:00"
+    },
+    "headway_bands": [
+      {
+        "from": "05:50",
+        "to": "07:30",
+        "minutes": 10
+      },
+      {
+        "from": "07:30",
+        "to": "11:00",
+        "minutes": 6
+      },
+      {
+        "from": "11:00",
+        "to": "17:00",
+        "minutes": 9
+      },
+      {
+        "from": "17:00",
+        "to": "21:00",
+        "minutes": 6
+      },
+      {
+        "from": "21:00",
+        "to": "24:00",
+        "minutes": 10
+      }
+    ],
+    "service_days": "daily",
+    "valid_from": "2026-12-14",
+    "valid_to": "2027-06-14"
+  },
+  "display": {
+    "form": "elevated",
+    "deck": 16
+  }
+}

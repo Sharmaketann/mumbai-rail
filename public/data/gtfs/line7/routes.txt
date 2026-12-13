@@ -1,0 +1,2 @@
+agency_id,route_id,route_short_name,route_long_name,route_type,route_color,route_text_color
+MMMOCL,L7,7,Red Line: Gundavali – Dahisar East – Kashigaon (through to Line 9),1,E5322D,FFFFFF

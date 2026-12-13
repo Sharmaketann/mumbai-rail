@@ -1,0 +1,82 @@
+stop_id,stop_code,stop_name,stop_name_mr,stop_name_hi,stop_lat,stop_lon,location_type,parent_station
+L3-AAJ,AAJ,Aarey JVLR,आरे कॉलनी,,19.1304284,72.8843492,1,
+L3-SEE,SEE,SEEPZ,सीप्झ,,19.1259985,72.8737266,1,
+L3-MIA,MIA,MIDC - Andheri,एम.आय.डी.सी. - अंधेरी,,19.1173537,72.8735966,1,
+L3-MAN,MAN,Marol Naka,मरोळ नाका,,19.1085041,72.8785780,1,
+L3-CIT,CIT,CSMIA International T2,छत्रपती शिवाजी महाराज आंतरराष्ट्रीय विमानतळ – T2,छत्रपती शिवाजी महाराज आंतरराष्ट्रीय हवाई अड्डा – T2,19.1023335,72.8744692,1,
+L3-SAR,SAR,Sahar Road,सहार रोड,सहार रोड,19.1021960,72.8652361,1,
+L3-CSD,CSD,CSMIA Domestic,छत्रपती शिवाजी महाराज आंतरराष्ट्रीय विमानतळ – T1,छत्रपती शिवाजी महाराज आंतरराष्ट्रीय हवाई अड्डा – T1,19.0938990,72.8535765,1,
+L3-SAN,SAN,Santacruz,सांताक्रूझ,सांताक्रूज़,19.0792887,72.8471185,1,
+L3-BAC,BAC,Bandra Colony,,बांद्रा कॉलोनी,19.0699627,72.8493601,1,
+L3-BKC,BKC,Bandra Kurla Complex (BKC),वांद्रे कुर्ला कॉम्प्लेक्स,बांद्रा कुर्ला कॉम्प्लेक्स,19.0606629,72.8546797,1,
+L3-DHA,DHA,Dharavi,धारावी,धारावी,19.0462612,72.8497410,1,
+L3-SDM,SDM,Shitala Devi Mandir,शितला देवी मंदिर,शीतला देवी मंदिर,19.0384641,72.8419646,1,
+L3-DAD,DAD,Dadar,दादर,दादर,19.0236238,72.8392214,1,
+L3-SIT,SIT,Siddhivinayak Temple,सिद्धिविनायक मंदिर,सिद्धिविनायक मंदिर,19.0158935,72.8309199,1,
+L3-WOR,WOR,Worli,वरळी,वर्ली,19.0086057,72.8192741,1,
+L3-AAC,AAC,Acharya Atre Chowk,आचार्य अत्रे चौक,आचार्य अत्रे चौक,18.9978202,72.8177201,1,
+L3-SCM,SCM,Science Museum,विज्ञान संग्रहालय,विज्ञान संग्रहालय,18.9908949,72.8213521,1,
+L3-MAH,MAH,Mahalaxmi,महालक्ष्मी,महालक्ष्मी,18.9794670,72.8254006,1,
+L3-JSS,JSS,Jagannath Shankar Sheth Metro,जगन्नाथ शंकर शेठ मेट्रो,जगन्नाथ शंकर शेठ मेट्रो,18.9699923,72.8211795,1,
+L3-GRR,GRR,Grant Road,ग्रँट रोड,ग्रांट रोड,18.9632181,72.8180437,1,
+L3-GIR,GIR,Girgaon,गिरगाव,गिरगांव,18.9521015,72.8222065,1,
+L3-KAL,KAL,Kalbadevi,काळबादेवी,कालबादेवी,18.9463290,72.8271930,1,
+L3-CSM,CSM,Chhatrapati Shivaji Maharaj Terminus,छत्रपती शिवाजी महाराज टर्मिनस,छत्रपती शिवाजी महाराज टर्मिनस,18.9408329,72.8318610,1,
+L3-HUC,HUC,Hutatma Chowk,हुतात्मा चौक,हुतात्मा चौक,18.9341849,72.8325037,1,
+L3-CHU,CHU,Churchgate,चर्चगेट,चर्चगेट,18.9314946,72.8269394,1,
+L3-VIB,VIB,Vidhan Bhavan,विधान भवन,विधान भवन,18.9247813,72.8254934,1,
+L3-CUP,CUP,Cuffe Parade,कफ परेड,कफ़ परेड,18.9135692,72.8207152,1,
+L3-AAJ-S,AAJ,Aarey JVLR (to Cuffe Parade),,,19.1310462,72.8841973,0,L3-AAJ
+L3-SEE-S,SEE,SEEPZ (to Cuffe Parade),,,19.1252898,72.8732698,0,L3-SEE
+L3-MIA-S,MIA,MIDC - Andheri (to Cuffe Parade),,,19.1172867,72.8742053,0,L3-MIA
+L3-MAN-S,MAN,Marol Naka (to Cuffe Parade),,,19.1082762,72.8786939,0,L3-MAN
+L3-CIT-S,CIT,CSMIA International T2 (to Cuffe Parade),,,19.1021572,72.8736657,0,L3-CIT
+L3-SAR-S,SAR,Sahar Road (to Cuffe Parade),,,19.1020562,72.8647115,0,L3-SAR
+L3-CSD-S,CSD,CSMIA Domestic (to Cuffe Parade),,,19.0936196,72.8530810,0,L3-CSD
+L3-SAN-S,SAN,Santacruz (to Cuffe Parade),,,19.0787375,72.8471387,0,L3-SAN
+L3-BAC-S,BAC,Bandra Colony (to Cuffe Parade),,,19.0693126,72.8498401,0,L3-BAC
+L3-BKC-S,BKC,Bandra Kurla Complex (BKC) (to Cuffe Parade),,,19.0602338,72.8549629,0,L3-BKC
+L3-DHA-S,DHA,Dharavi (to Cuffe Parade),,,19.0461519,72.8494228,0,L3-DHA
+L3-SDM-S,SDM,Shitala Devi Mandir (to Cuffe Parade),,,19.0383201,72.8420421,0,L3-SDM
+L3-DAD-S,DAD,Dadar (to Cuffe Parade),,,19.0233528,72.8390467,0,L3-DAD
+L3-SIT-S,SIT,Siddhivinayak Temple (to Cuffe Parade),,,19.0159590,72.8305616,0,L3-SIT
+L3-WOR-S,WOR,Worli (to Cuffe Parade),,,19.0085959,72.8192943,0,L3-WOR
+L3-AAC-S,AAC,Acharya Atre Chowk (to Cuffe Parade),,,18.9978264,72.8177404,0,L3-AAC
+L3-SCM-S,SCM,Science Museum (to Cuffe Parade),,,18.9909013,72.8213760,0,L3-SCM
+L3-MAH-S,MAH,Mahalaxmi (to Cuffe Parade),,,18.9794475,72.8254218,0,L3-MAH
+L3-JSS-S,JSS,Jagannath Shankar Sheth Metro (to Cuffe Parade),,,18.9699801,72.8212029,0,L3-JSS
+L3-GRR-S,GRR,Grant Road (to Cuffe Parade),,,18.9632099,72.8180684,0,L3-GRR
+L3-GIR-S,GIR,Girgaon (to Cuffe Parade),,,18.9521260,72.8222346,0,L3-GIR
+L3-KAL-S,KAL,Kalbadevi (to Cuffe Parade),,,18.9463455,72.8272045,0,L3-KAL
+L3-CSM-S,CSM,Chhatrapati Shivaji Maharaj Terminus (to Cuffe Parade),,,18.9408731,72.8319001,0,L3-CSM
+L3-HUC-S,HUC,Hutatma Chowk (to Cuffe Parade),,,18.9341699,72.8325200,0,L3-HUC
+L3-CHU-S,CHU,Churchgate (to Cuffe Parade),,,18.9314819,72.8269617,0,L3-CHU
+L3-VIB-S,VIB,Vidhan Bhavan (to Cuffe Parade),,,18.9248087,72.8255503,0,L3-VIB
+L3-CUP-S,CUP,Cuffe Parade (to Cuffe Parade),,,18.9135434,72.8207486,0,L3-CUP
+L3-CUP-N,CUP,Cuffe Parade (to Aarey JVLR),,,18.9135766,72.8206879,0,L3-CUP
+L3-VIB-N,VIB,Vidhan Bhavan (to Aarey JVLR),,,18.9247501,72.8254387,0,L3-VIB
+L3-CHU-N,CHU,Churchgate (to Aarey JVLR),,,18.9314857,72.8269319,0,L3-CHU
+L3-HUC-N,HUC,Hutatma Chowk (to Aarey JVLR),,,18.9341779,72.8325079,0,L3-HUC
+L3-CSM-N,CSM,Chhatrapati Shivaji Maharaj Terminus (to Aarey JVLR),,,18.9407842,72.8318464,0,L3-CSM
+L3-KAL-N,KAL,Kalbadevi (to Aarey JVLR),,,18.9463104,72.8271998,0,L3-KAL
+L3-GIR-N,GIR,Girgaon (to Aarey JVLR),,,18.9520608,72.8221894,0,L3-GIR
+L3-GRR-N,GRR,Grant Road (to Aarey JVLR),,,18.9632154,72.8180434,0,L3-GRR
+L3-JSS-N,JSS,Jagannath Shankar Sheth Metro (to Aarey JVLR),,,18.9699867,72.8211783,0,L3-JSS
+L3-MAH-N,MAH,Mahalaxmi (to Aarey JVLR),,,18.9794669,72.8254052,0,L3-MAH
+L3-SCM-N,SCM,Science Museum (to Aarey JVLR),,,18.9908694,72.8213532,0,L3-SCM
+L3-AAC-N,AAC,Acharya Atre Chowk (to Aarey JVLR),,,18.9978062,72.8176950,0,L3-AAC
+L3-WOR-N,WOR,Worli (to Aarey JVLR),,,19.0086178,72.8192495,0,L3-WOR
+L3-SIT-N,SIT,Siddhivinayak Temple (to Aarey JVLR),,,19.0158047,72.8313392,0,L3-SIT
+L3-DAD-N,DAD,Dadar (to Aarey JVLR),,,19.0238526,72.8393878,0,L3-DAD
+L3-SDM-N,SDM,Shitala Devi Mandir (to Aarey JVLR),,,19.0386879,72.8418699,0,L3-SDM
+L3-DHA-N,DHA,Dharavi (to Aarey JVLR),,,19.0463642,72.8500638,0,L3-DHA
+L3-BKC-N,BKC,Bandra Kurla Complex (BKC) (to Aarey JVLR),,,19.0610779,72.8543132,0,L3-BKC
+L3-BAC-N,BAC,Bandra Colony (to Aarey JVLR),,,19.0703093,72.8490294,0,L3-BAC
+L3-SAN-N,SAN,Santacruz (to Aarey JVLR),,,19.0796105,72.8470573,0,L3-SAN
+L3-CSD-N,CSD,CSMIA Domestic (to Aarey JVLR),,,19.0942324,72.8540504,0,L3-CSD
+L3-SAR-N,SAR,Sahar Road (to Aarey JVLR),,,19.1022615,72.8656166,0,L3-SAR
+L3-CIT-N,CIT,CSMIA International T2 (to Aarey JVLR),,,19.1024452,72.8752595,0,L3-CIT
+L3-MAN-N,MAN,Marol Naka (to Aarey JVLR),,,19.1092629,72.8784321,0,L3-MAN
+L3-MIA-N,MIA,MIDC - Andheri (to Aarey JVLR),,,19.1174293,72.8730890,0,L3-MIA
+L3-SEE-N,SEE,SEEPZ (to Aarey JVLR),,,19.1262254,72.8737791,0,L3-SEE
+L3-AAJ-N,AAJ,Aarey JVLR (to Aarey JVLR),,,19.1310808,72.8842091,0,L3-AAJ

@@ -1,0 +1,103 @@
+{
+  "line": "L1",
+  "osm_route": "subway",
+  "osm_ref": "1",
+  "agency": {
+    "agency_id": "MMO",
+    "agency_name": "Mumbai Metro One",
+    "agency_url": "https://mmrda.maharashtra.gov.in/",
+    "agency_timezone": "Asia/Kolkata",
+    "agency_lang": "en"
+  },
+  "route": {
+    "route_id": "L1",
+    "route_short_name": "1",
+    "route_long_name": "Blue Line: Versova – Ghatkopar",
+    "route_type": 1,
+    "route_color": "1E5EFF",
+    "route_text_color": "FFFFFF"
+  },
+  "directions": {
+    "0": {
+      "osm_name_contains": "Versova → Ghatkopar",
+      "headsign": "Ghatkopar",
+      "suffix": "E"
+    },
+    "1": {
+      "osm_name_contains": "Ghatkopar → Versova",
+      "headsign": "Versova",
+      "suffix": "W"
+    }
+  },
+  "station_codes": {
+    "Versova": "VER",
+    "D. N. Nagar": "DNN",
+    "Azad Nagar": "AZN",
+    "Andheri": "AND",
+    "Western Express Highway": "WEH",
+    "Chakala - J.B. Nagar": "CHK",
+    "Airport Road": "APR",
+    "Marol Naka": "MRN",
+    "Saki Naka": "SKN",
+    "Asalpha": "ASL",
+    "Jagruti Nagar": "JGN",
+    "Ghatkopar": "GKP"
+  },
+  "name_fixes": {
+    "_why": "Corrections to OpenStreetMap names found while building; report them upstream to OSM too.",
+    "Andheri": {
+      "name:hi": "अंधेरी"
+    }
+  },
+  "timing": {
+    "_status": "APPROXIMATE. Built from first/last train and peak/off-peak frequency reported by third-party pages; no official stop-by-stop timetable was found (checked 2026-12-14).",
+    "sources": [
+      "https://metroeasy.com/india/mumbai-metro/",
+      "https://www.rustomjee.com/blog/mumbai-metro-line-1/"
+    ],
+    "end_to_end_minutes": 21,
+    "dwell_seconds": 30,
+    "first_departure": {
+      "0": "05:30",
+      "1": "05:30"
+    },
+    "last_departure": {
+      "0": "23:25",
+      "1": "23:50"
+    },
+    "headway_bands": [
+      {
+        "from": "05:30",
+        "to": "07:30",
+        "minutes": 8
+      },
+      {
+        "from": "07:30",
+        "to": "11:30",
+        "minutes": 3.5
+      },
+      {
+        "from": "11:30",
+        "to": "16:30",
+        "minutes": 7
+      },
+      {
+        "from": "16:30",
+        "to": "21:30",
+        "minutes": 3.5
+      },
+      {
+        "from": "21:30",
+        "to": "24:00",
+        "minutes": 8
+      }
+    ],
+    "service_days": "daily",
+    "valid_from": "2026-12-14",
+    "valid_to": "2027-06-14"
+  },
+  "display": {
+    "form": "elevated",
+    "deck": 12
+  }
+}

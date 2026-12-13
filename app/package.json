@@ -1,0 +1,24 @@
+{
+  "name": "mumbai-rail-3d",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5181",
+    "check:offline": "node scripts/offline-check.mjs",
+    "shot": "node scripts/shot.mjs",
+    "check:polish": "node scripts/polish-check.mjs",
+    "check:acceptance": "node scripts/acceptance-check.mjs"
+  },
+  "dependencies": {
+    "maplibre-gl": "4.7.1",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.169.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.10"
+  }
+}
