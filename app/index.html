@@ -13,11 +13,12 @@
   <body>
     <main id="main" aria-label="Train map">
       <div id="map" role="region" aria-label="3D map of Mumbai's metro lines with scheduled train positions. Use the Stations list for the same information as text."></div>
+      <div id="tint" aria-hidden="true"></div>
       <div id="labels" aria-hidden="true"></div>
     </main>
 
     <header class="bar">
-      <div class="brand"><span class="dot" aria-hidden="true"></span><b>Mumbai Rail 3D</b><span id="clock" class="clock">--:--</span><span class="ist">IST</span></div>
+      <div class="brand"><span class="dot" aria-hidden="true"></span><b>Mumbai Rail 3D</b><span id="clock" class="clock">--:--</span><span class="ist">IST</span><span id="phase" class="phase"></span></div>
       <div id="simTime" class="sim" role="status" hidden><span id="simText">Simulated time</span> <button id="goLive" type="button">Back to live</button></div>
       <div id="closed" class="closed" role="status" hidden></div>
       <div class="bar-btns">
@@ -35,7 +36,7 @@
       <button id="nearBtn" class="round" type="button" aria-label="Find my nearest station" title="Nearest station">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
       </button>
-      <button id="theme" class="round" type="button" aria-label="Switch day or night" title="Day / night">☾</button>
+      <button id="theme" class="round" type="button" aria-label="Lighting" title="Lighting">◐</button>
     </nav>
 
     <section id="card" class="card" aria-live="polite" aria-label="Station" hidden>
@@ -113,6 +114,7 @@
       </div>
       <p><b>Unofficial.</b> Not affiliated with Indian Railways, Western Railway, Central Railway, MMRDA, MMRCL or Mumbai Metro One.</p>
       <p><b>Scheduled, not live.</b> Trains are placed where the timetable says they should be. Metro Line 1 has no published stop-by-stop timetable, so its times are approximate: built from first and last trains and how often trains run. Check official sources before you travel.</p>
+      <p><b>Light follows the real sun over Mumbai:</b> morning sunshine, harsh afternoon sun, sunset glow, then night. Shadows swing with the sun. The ◐ button fixes it to day or night; press it until it shows ◐ again to go back to automatic.</p>
       <p><b>Keys:</b> ← → move between stations · Esc closes panels or stops following a train.</p>
       <p id="helpData" class="panel-note"></p>
       <p class="panel-note">Map data © OpenStreetMap contributors (ODbL). Tiles by OpenFreeMap.</p>

@@ -4,7 +4,7 @@ An unofficial 3D map of Mumbai's metro and suburban trains, showing scheduled (n
 train positions and next-train countdowns. Not affiliated with Indian Railways, Western
 Railway, Central Railway, MMRDA, MMRCL or Mumbai Metro One.
 
-Status: **v1 complete for Metro Lines 1, 2A, 7 and 3** (3D map, countdowns, on board + share my train, route planner with fares, nearest station, station pages with photos, offline app). Suburban lines (Phase 5b) wait for official timetables.
+Status: **v1 complete for Metro Lines 1, 2A, 7 and 3** (3D map, countdowns, on board + share my train, route planner with fares, nearest station, station pages with photos, light that follows the real sun, offline app). Suburban lines (Phase 5b) wait for official timetables.
 See `docs/phase7-final.md` (and earlier phase reports in `docs/`). Checks: `cd app && npm run build && npm run preview`, then `npm run check:offline`, `npm run check:acceptance`, `npm run check:polish`.
 
 Run the app: `cd app && npm install && npm run dev`, then open http://127.0.0.1:5180/.

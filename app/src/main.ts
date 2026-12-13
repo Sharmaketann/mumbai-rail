@@ -8,6 +8,7 @@ import { toLngLat } from "./geo";
 import { firstDeparture, istSeconds, nextDepartures, tripClock } from "./sim";
 import { Router, type Journey, type Leg } from "./router";
 import { fareFor, rupees } from "./fares";
+import { lightAt, manualLight, PHASE_ICON, PHASE_LABEL, sunAt, type Light } from "./sunlight";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const params = new URLSearchParams(location.search);
@@ -41,15 +42,25 @@ function setAccent(hex: string): void {
 }
 const badge = (l: LineData) => `<span class="line-badge" style="background:${l.line.color};color:${l.line.textColor}">${l.line.short}</span>`;
 
-let theme: Theme = (params.get("theme") as Theme) || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+const istDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+// Lighting follows the real sun over Mumbai unless the visitor picks Day or Night (?theme=day|night pins it)
+type LightMode = "auto" | Theme;
+let lightMode: LightMode = params.get("theme") === "day" || params.get("theme") === "night" ? (params.get("theme") as Theme) : "auto";
+const currentLight = (): Light => (lightMode === "auto" ? lightAt(sunAt(istDate(), now())) : manualLight(lightMode));
+let theme: Theme = currentLight().theme;
 document.documentElement.dataset.theme = theme;
 
 const FADE_BY_ZOOM = ["interpolate", ["linear"], ["zoom"], 14.5, 1, 16.2, 0];
 /** A size that grows with zoom and is multiplied per feature. MapLibre needs "zoom" at the top level, so the factor goes inside each stop. */
 const zoomScaled = (stops: [number, number][], factor: unknown) => ["interpolate", ["linear"], ["zoom"], ...stops.flatMap(([z, v]) => [z, ["*", v, factor]])] as never;
 
+// resolves once every timetable has downloaded, so the offline worker is told about all of them (not just the fast ones)
+let markDataLoaded: () => void = () => {};
+const dataLoaded = new Promise<void>((r) => (markDataLoaded = r));
+
 async function boot(): Promise<void> {
   const [lines, baseStyle] = await Promise.all([loadAllLines(), fetch(STYLE_URL).then((r) => { if (!r.ok) throw new Error("map style unavailable"); return r.json(); })]);
+  markDataLoaded();
   const rails = lines.map((l) => new Rail3D(l, theme));
   rails.forEach((r) => (r.now = now));
   const railOf = new Map(lines.map((l, i) => [l, rails[i]]));
@@ -82,6 +93,7 @@ async function boot(): Promise<void> {
   map.on("load", () => {
     addBuildings(map, theme);
     addShadow(map, theme, rails.flatMap((r) => (r.shadowRing ? [r.shadowRing] : [])));
+    queueMicrotask(() => applyLight(true));
     map.addSource("mr-lines", { type: "geojson", data: { type: "FeatureCollection", features: rails.map((r) => ({ type: "Feature", properties: { color: r.data.line.color, tunnel: r.tunnel ? 1 : 0 }, geometry: { type: "LineString", coordinates: r.centre.pts.map(([x, y]) => toLngLat(x, y)) } })) } });
     const width = ["interpolate", ["linear"], ["zoom"], 10, 2.5, 14, 5, 16, 7, 18, 10];
     map.addLayer({ id: "mr-lines", type: "line", source: "mr-lines", filter: ["==", ["get", "tunnel"], 0], layout: { "line-cap": "round", "line-join": "round" },
@@ -569,7 +581,6 @@ async function boot(): Promise<void> {
   });
 
   // ---- share my train: a link that opens the same scheduled train on someone else's map
-  const istDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
   $("sShare").addEventListener("click", async () => {
     if (!following) return;
     const { trip, line } = following;
@@ -723,14 +734,54 @@ async function boot(): Promise<void> {
     if (e.key === "ArrowLeft") step(-1);
   });
 
-  $("theme").addEventListener("click", () => {
-    theme = theme === "day" ? "night" : "day";
+  // ---- time-of-day light: sun direction and colour, sky, a colour wash over the map, moving shadows
+  const tintEl = $("tint");
+  let lastLightKey = "";
+  function setTheme(t: Theme): void {
+    if (t === theme) return;
+    theme = t;
     document.documentElement.dataset.theme = theme;
-    $("theme").textContent = theme === "day" ? "☾" : "☀";
     applyTheme(map, theme);
     rails.forEach((r) => r.setTheme(theme));
+  }
+  function applyLight(force = false): void {
+    const L = currentLight();
+    const sun = lightMode === "auto" ? sunAt(istDate(), now()) : null;
+    const key = `${lightMode}|${sun ? Math.round(sun.elevation * 4) : ""}|${sun ? Math.round(sun.azimuth) : ""}`;
+    if (!force && key === lastLightKey) return;
+    lastLightKey = key;
+    setTheme(L.theme);
+    rails.forEach((r) => r.setLight(L.dir, L.sunColor, L.sunIntensity, L.skyColor, L.groundColor, L.hemiIntensity));
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(L.tint.slice(i, i + 2), 16));
+    tintEl.style.backgroundColor = `rgba(${r},${g},${b},${L.tintAlpha.toFixed(3)})`;
+    const [icon, text] = lightMode === "auto" ? [PHASE_ICON[L.phase], PHASE_LABEL[L.phase]] : lightMode === "day" ? ["☀", "Day (fixed)"] : ["☾", "Night (fixed)"];
+    $("phase").innerHTML = `<span aria-hidden="true">${icon}</span><span class="ph-text"> ${esc(text)}</span>`;
+    $("phase").title = sun ? `Sun ${sun.elevation >= 0 ? `${Math.round(sun.elevation)}° up` : `${Math.round(-sun.elevation)}° below the horizon`}, bearing ${Math.round(sun.azimuth)}°` : "Lighting fixed by you";
+    if (!map.getLayer("mr-buildings")) return; // map still loading; applied again once it is
+    map.setLight({ anchor: "map", position: [1.15, L.bldAzimuth, L.bldPolar], color: L.bldColor, intensity: L.bldIntensity });
+    map.setSky({ "sky-color": L.sky, "horizon-color": L.horizon, "fog-color": L.fog, "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.9 });
+    (map.getSource("mr-shadow") as GeoJSONSource | undefined)?.setData({ type: "Feature", properties: {}, geometry: { type: "MultiPolygon", coordinates: rails.flatMap((rl) => { const ring = rl.shadowRingFor(L.dir); return ring ? [[ring]] : []; }) } });
+    map.setPaintProperty("mr-shadow", "fill-color", `rgba(30,28,24,${L.shadowAlpha.toFixed(3)})`);
+  }
+  // the button: the first click flips what you see (day ↔ night), the second flips back, the third returns to Auto
+  let manualClicks = 0;
+  const themeBtn = $("theme");
+  function labelThemeBtn(): void {
+    const next = lightMode === "auto" ? (theme === "day" ? "night" : "day") : manualClicks === 1 ? (lightMode === "day" ? "night" : "day") : "auto";
+    themeBtn.textContent = lightMode === "auto" ? "◐" : lightMode === "day" ? "☀" : "☾";
+    const now = lightMode === "auto" ? "follows the time of day" : `fixed to ${lightMode}`;
+    themeBtn.setAttribute("aria-label", `Lighting ${now}. Switch to ${next === "auto" ? "automatic" : next}`);
+    themeBtn.title = `Lighting: ${now}`;
+  }
+  themeBtn.addEventListener("click", () => {
+    if (lightMode === "auto") { lightMode = theme === "day" ? "night" : "day"; manualClicks = 1; }
+    else if (manualClicks === 1) { lightMode = lightMode === "day" ? "night" : "day"; manualClicks = 2; }
+    else { lightMode = "auto"; manualClicks = 0; }
+    setParam("theme", lightMode === "auto" ? null : lightMode);
+    applyLight(true);
+    labelThemeBtn();
   });
-  $("theme").textContent = theme === "day" ? "☾" : "☀";
+  labelThemeBtn();
 
   // a pinned clock (?t / ?speed, used for testing and screenshots) must never pass for live times
   const simulated = params.has("t") || params.has("speed");
@@ -753,6 +804,8 @@ async function boot(): Promise<void> {
 
   const tick = () => {
     $("clock").textContent = hhmm(now());
+    applyLight();
+    labelThemeBtn();
     updateClosed();
     renderCard();
     updateStrip();
@@ -777,9 +830,10 @@ async function boot(): Promise<void> {
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
   navigator.serviceWorker.register("/sw.js").catch((e) => console.warn("offline support unavailable", e));
-  navigator.serviceWorker.ready.then((reg) => {
+  Promise.all([navigator.serviceWorker.ready, dataLoaded]).then(([reg]) => {
     const own = performance.getEntriesByType("resource").map((r) => r.name).filter((u) => u.startsWith(location.origin));
-    reg.active?.postMessage({ type: "cache", urls: [...new Set([...own, location.origin + "/"])] });
+    // station photos' credits and facts too, so station info works offline (the photos themselves need a connection)
+    reg.active?.postMessage({ type: "cache", urls: [...new Set([...own, location.origin + "/", location.origin + "/data/app/photos.json"])] });
   });
 }
 

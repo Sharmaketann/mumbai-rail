@@ -83,6 +83,8 @@ export class Rail3D implements CustomLayerInterface {
   readonly stationLocal: Record<string, { x: number; y: number; d: number; ang: number }> = {};
   private stopLocal: Record<string, number[]> = {}; // per direction: distance along its track of each platform centre
   readonly shadowRing: [number, number][] | null;
+  private coarse!: Path;
+  private lightSet = false;
   /** Where labels sit above this line's stations. */
   readonly labelZ: number;
 
@@ -146,21 +148,38 @@ export class Rail3D implements CustomLayerInterface {
       this.stopLocal[d] = dir.stops.map((pid) => { const L = this.stationLocal[stationOfPlatform.get(pid)!]; return path.nearest(L.x, L.y).d; });
     }
 
-    // ground shadow of an elevated deck, offset away from the sun
-    if (this.tunnel) this.shadowRing = null;
-    else {
-      const sx = (-SUN.x / SUN.z) * this.top;
-      const sy = (-SUN.y / SUN.z) * this.top;
-      const left: [number, number][] = [];
-      const right: [number, number][] = [];
-      const coarse = this.centre.resample(12);
-      for (let i = 0; i < coarse.pts.length; i++) {
-        const p = coarse.at(coarse.cum[i]);
-        left.push(toLngLat(p.x + p.nx * this.halfWidth + sx, p.y + p.ny * this.halfWidth + sy));
-        right.push(toLngLat(p.x - p.nx * this.halfWidth + sx, p.y - p.ny * this.halfWidth + sy));
-      }
-      this.shadowRing = [...left, ...right.reverse(), left[0]];
+    this.coarse = this.centre.resample(12);
+    this.shadowRing = this.shadowRingFor([SUN.x, SUN.y, SUN.z]);
+  }
+
+  /** Ground shadow of an elevated deck for a sun direction (towards the sun), or null underground. */
+  shadowRingFor(sun: [number, number, number]): [number, number][] | null {
+    if (this.tunnel) return null;
+    // a low sun throws long shadows; cap the length at what a 12° sun gives so they don't streak across the city
+    const z = Math.max(sun[2], Math.sin(12 * Math.PI / 180) * Math.hypot(sun[0], sun[1], sun[2]));
+    const sx = (-sun[0] / z) * this.top;
+    const sy = (-sun[1] / z) * this.top;
+    const left: [number, number][] = [];
+    const right: [number, number][] = [];
+    const coarse = this.coarse;
+    for (let i = 0; i < coarse.pts.length; i++) {
+      const p = coarse.at(coarse.cum[i]);
+      left.push(toLngLat(p.x + p.nx * this.halfWidth + sx, p.y + p.ny * this.halfWidth + sy));
+      right.push(toLngLat(p.x - p.nx * this.halfWidth + sx, p.y - p.ny * this.halfWidth + sy));
     }
+    return [...left, ...right.reverse(), left[0]];
+  }
+
+  /** Time-of-day light: sun direction, colour and strength, and the sky/ground fill light. */
+  setLight(dir: [number, number, number], sunColor: string, sunIntensity: number, sky: string, ground: string, hemi: number): void {
+    this.sunLight.position.set(dir[0], dir[1], dir[2]);
+    this.sunLight.color.set(sunColor);
+    this.sunLight.intensity = sunIntensity;
+    this.hemi.color.set(sky);
+    this.hemi.groundColor.set(ground);
+    this.hemi.intensity = hemi;
+    this.lightSet = true;
+    this.map?.triggerRepaint();
   }
 
   onAdd(map: MLMap, gl: WebGLRenderingContext | WebGL2RenderingContext): void {
@@ -281,7 +300,7 @@ export class Rail3D implements CustomLayerInterface {
       this.scene.add(ent);
     }
 
-    this.sunLight.position.copy(SUN);
+    if (!this.lightSet) this.sunLight.position.copy(SUN);
     this.scene.add(this.hemi, this.sunLight);
 
     const glow = new THREE.MeshBasicMaterial({ color: line, transparent: true, opacity: 0.3, depthWrite: false });
@@ -382,9 +401,11 @@ export class Rail3D implements CustomLayerInterface {
     this.trainUniforms!.uLamp.value = theme === "night" ? 2.5 : 0.6;
     m.stripe.emissive.setHex(theme === "night" ? new THREE.Color(this.data.line.color).getHex() : 0x000000);
     m.stripe.emissiveIntensity = theme === "night" ? 0.6 : 0;
-    this.hemi.intensity = c.hemi;
-    this.hemi.groundColor.setHex(theme === "night" ? 0x0e1116 : 0xbfc3c8);
-    this.sunLight.intensity = c.sun;
+    if (!this.lightSet) { // once the time-of-day light is driving, it owns the lights
+      this.hemi.intensity = c.hemi;
+      this.hemi.groundColor.setHex(theme === "night" ? 0x0e1116 : 0xbfc3c8);
+      this.sunLight.intensity = c.sun;
+    }
     this.map?.triggerRepaint();
   }
 

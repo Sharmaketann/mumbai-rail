@@ -53,9 +53,14 @@ try {
   await sleep(9000);
   const online = await evaluate(`(async () => {
     const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 8000))]);
-    await new Promise((r) => setTimeout(r, 1500));
+    // the page hands its already-loaded files to the worker, which caches them in the background: wait up to 10 s
     const app = await caches.open("mr3d-app-v2");
-    const keys = (await app.keys()).map((k) => new URL(k.url).pathname);
+    let keys = [];
+    for (let i = 0; i < 20; i++) {
+      keys = (await app.keys()).map((k) => new URL(k.url).pathname);
+      if (["line1", "line2a", "line7", "line3"].every((n) => keys.includes("/data/app/" + n + ".json"))) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
     const tiles = (await (await caches.open("mr3d-tiles-v1")).keys()).length;
     return { sw: !!reg, scope: reg && reg.scope, keys, tiles, lines: window.__mr ? window.__mr.lines.length : 0 };
   })()`);
