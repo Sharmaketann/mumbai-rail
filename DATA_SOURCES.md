@@ -36,3 +36,13 @@ Sizes and car counts: Wikipedia articles on Lines 1, 2A/7 and 3; Railway Gazette
 2024); BEML stainless-steel car catalogue (car lengths, general rather than this fleet). Liveries were simplified from
 public photos on Wikimedia Commons, used as reference only. Nothing was copied or downloaded, and there are no logos.
 See `docs/phase7-final.md` for which figures are approximate.
+
+## Photos, station facts and fares
+
+- Photos: Wikimedia Commons via Wikidata (`pipeline/fetch_photos.py`). Free licences only (CC0, CC BY, CC BY-SA,
+  public domain), each credited in the app with author, licence and a link to its Commons page. Not copied: the app
+  loads Wikimedia's thumbnails.
+- Station opening dates: Wikidata (CC0).
+- Fares: MMMOCL FAQ (distance bands, marked "proposed"); Free Press Journal reports (Line 3 ₹60 end to end, 18 Sep
+  2025; Line 9 ₹50 Gundavali–Kashigaon, 7 Apr 2026; Line 1 ₹40 above 8 km, 7 Nov 2025; 2A/7 launch maximum ₹60,
+  18 Jan 2023). Line 1's full station-to-station table exists only on unofficial sites and is not used.

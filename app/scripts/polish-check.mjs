@@ -53,6 +53,8 @@ try {
   await scan("stationList", `document.getElementById("listBtn").click()`);
   await scan("routePanel", `document.getElementById("listClose").click(); window.__mr.plan("Versova", "Cuffe Parade")`);
   await scan("night", `document.getElementById("routeClose").click(); document.getElementById("theme").click()`);
+  await scan("aboutPanel", `document.getElementById("theme").click(); window.__mr.select("SIT"); document.getElementById("aboutBtn").click()`);
+  await scan("onBoardShare", `document.getElementById("aboutClose").click(); document.getElementById("boardBtn").click(); document.querySelector("#boardPick button")?.click()`);
 } catch (e) {
   out.error = String(e);
 } finally {

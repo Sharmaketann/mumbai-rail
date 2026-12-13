@@ -7,6 +7,7 @@ import { Rail3D } from "./scene3d";
 import { toLngLat } from "./geo";
 import { firstDeparture, istSeconds, nextDepartures, tripClock } from "./sim";
 import { Router, type Journey, type Leg } from "./router";
+import { fareFor, rupees } from "./fares";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const params = new URLSearchParams(location.search);
@@ -23,6 +24,21 @@ const mins = (sec: number) => (sec <= 30 ? "now" : `${Math.ceil(sec / 60)} min`)
 /** Waits over an hour read better as a clock time ("05:37") than as "332 min". */
 const wait = (sec: number, at: number) => (sec > 3600 ? `at ${hhmm(at)}` : mins(sec));
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+// line colours as accents, kept readable: text ON the colour is black or white, and text IN the colour is
+// darkened (day) or lightened (night) until it reaches 4.5:1 contrast
+const lum = (hex: string) => { const c = hex.replace("#", "").match(/\w\w/g)!.map((x) => { const v = parseInt(x, 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const mixHex = (hex: string, to: number, t: number) => "#" + hex.replace("#", "").match(/\w\w/g)!.map((x) => Math.round(parseInt(x, 16) + (to - parseInt(x, 16)) * t).toString(16).padStart(2, "0")).join("");
+function setAccent(hex: string): void {
+  const root = document.documentElement.style, L = lum(hex);
+  root.setProperty("--accent", hex);
+  root.setProperty("--accent-fg", ratio(L, 1) >= ratio(L, 0) ? "#ffffff" : "#111111");
+  let day = hex, night = hex;
+  for (let t = 0.05; ratio(lum(day), 1) < 4.5 && t <= 1; t += 0.05) day = mixHex(hex, 0, t);
+  for (let t = 0.05; ratio(lum(night), lum("#14181f")) < 4.5 && t <= 1; t += 0.05) night = mixHex(hex, 255, t);
+  root.setProperty("--accent-ink", day);
+  root.setProperty("--accent-ink-night", night);
+}
 const badge = (l: LineData) => `<span class="line-badge" style="background:${l.line.color};color:${l.line.textColor}">${l.line.short}</span>`;
 
 let theme: Theme = (params.get("theme") as Theme) || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
@@ -48,7 +64,7 @@ async function boot(): Promise<void> {
   let selected: Complex = complexOf.get(start.s.id)!;
   let selLine: LineData = start.line;
   let mode: "3d" | "2d" = params.get("view") === "2d" ? "2d" : "3d";
-  document.documentElement.style.setProperty("--accent", selLine.line.color);
+  setAccent(selLine.line.color);
 
   const map = new maplibregl.Map({
     container: "map",
@@ -210,7 +226,7 @@ async function boot(): Promise<void> {
     $("nextName").textContent = order[i + 1]?.name ?? "";
     const from = c.stations.map((x) => x.line.valid[0]).sort()[0];
     $("cNote").textContent = `Approximate times: no official stop-by-stop timetables are published for these lines. Data from ${from.slice(6)}/${from.slice(4, 6)}/${from.slice(0, 4)}.`;
-    card.hidden = innerWidth < 600 && !$("route").hidden;
+    card.hidden = innerWidth < 600 && (!$("route").hidden || !$("about").hidden); // phones: one sheet at a time
   }
 
   function bearingFor(ang: number, offsetDeg: number): number {
@@ -223,9 +239,11 @@ async function boot(): Promise<void> {
     if (following) stopFollow();
     selected = c;
     selLine = line ?? (stationOn(c, selLine) ? selLine : c.stations[0].line);
-    document.documentElement.style.setProperty("--accent", selLine.line.color);
+    setAccent(selLine.line.color);
     $("boardPick").hidden = true;
     renderCard();
+    setParam("station", stationOn(c, selLine)!.code); // every station has its own link
+    if (!about.hidden) renderAbout();
     if (!fly) return;
     const s = stationOn(c, selLine)!;
     const opts = { center: [c.lon, c.lat] as [number, number], bearing: bearingFor(railOf.get(selLine)!.stationLocal[s.id].ang, 30), pitch: map.getPitch() };
@@ -244,7 +262,7 @@ async function boot(): Promise<void> {
   card.querySelector(".grip")?.addEventListener("click", () => card.classList.toggle("open"));
 
   // ---- "I'm on board": pick your train, then the camera rides along
-  let following: { trip: Trip; line: LineData; endedAt: number | null } | null = null;
+  let following: { trip: Trip; line: LineData; endedAt: number | null; shared: boolean } | null = null;
   const strip = $("strip");
   $("boardBtn").addEventListener("click", () => {
     const pick = $("boardPick");
@@ -262,9 +280,9 @@ async function boot(): Promise<void> {
     if (pick.children.length === 1) pick.innerHTML = `<p>No more trains from ${esc(selected.name)} tonight.</p>`;
     pick.hidden = false;
   });
-  function startFollow(trip: Trip, line: LineData): void {
+  function startFollow(trip: Trip, line: LineData, shared = false): void {
     rails.forEach((r) => (r.highlight = null));
-    following = { trip, line, endedAt: null };
+    following = { trip, line, endedAt: null, shared };
     railOf.get(line)!.highlight = trip.id;
     $("boardPick").hidden = true;
     strip.hidden = false;
@@ -272,13 +290,15 @@ async function boot(): Promise<void> {
     $("sLine").textContent = line.line.short;
     $("sLine").style.background = line.line.color;
     $("sLine").style.color = line.line.textColor;
-    $("sTitle").textContent = `On board → ${line.directions[String(trip.d)].headsign}`;
+    $("sTitle").textContent = `${shared ? "Shared train" : "On board"} → ${line.directions[String(trip.d)].headsign}`;
     card.classList.remove("open");
     followZoom = Math.max(map.getZoom(), 17);
     updateStrip();
   }
   function stopFollow(): void {
     following = null;
+    setParam("ride", null);
+    setParam("on", null);
     rails.forEach((r) => (r.highlight = null));
     strip.hidden = true;
     if (mode === "3d") map.easeTo({ pitch: 58, duration: REDUCED ? 0 : 500 });
@@ -348,11 +368,13 @@ async function boot(): Promise<void> {
 
   // ---- station list and help
   const list = $("list"), help = $("help"), listBtn = $("listBtn"), helpBtn = $("helpBtn"), route = $("route"), routeBtn = $("routeBtn");
+  const about = $("about"), aboutBtn = $("aboutBtn");
   function showPanel(panel: HTMLElement, btn: HTMLElement, on: boolean): void {
     panel.hidden = !on;
     btn.setAttribute("aria-expanded", String(on));
     if (on) {
-      for (const [p, b] of [[list, listBtn], [help, helpBtn], [route, routeBtn]] as const) if (p !== panel) { p.hidden = true; b.setAttribute("aria-expanded", "false"); }
+      for (const [p, b] of [[list, listBtn], [help, helpBtn], [route, routeBtn], [about, aboutBtn]] as const) if (p !== panel) { p.hidden = true; b.setAttribute("aria-expanded", "false"); }
+      if (panel !== about) setParam("about", null);
       if (panel === list) { renderList(); ($("q") as HTMLInputElement).focus({ preventScroll: true }); }
     } else btn.focus({ preventScroll: true });
   }
@@ -421,7 +443,10 @@ async function boot(): Promise<void> {
       const li = document.createElement("li");
       const mins = Math.round((j.arr - j.dep) / 60);
       const ch = j.changes === 0 ? "direct" : `${j.changes} change${j.changes > 1 ? "s" : ""}`;
-      li.innerHTML = `<button type="button" aria-pressed="false"><div class="j-top"><b>${hhmm(j.dep)} → ${hhmm(j.arr)}</b><span>${mins} min · ${ch}</span></div><div class="j-legs">${j.legs.map(legHTML).join("")}</div></button>`;
+      const f = fareFor(j);
+      const fare = f ? `<span class="fare" title="Approximate single-journey fare before discounts">≈ ${rupees(f)}</span>` : "";
+      const fareNote = f && f.parts.length > 1 ? `<div class="j-fare">${f.parts.map((x) => `${esc(x.op)} ${x.min === x.max ? "₹" + x.min : `₹${x.min}–${x.max}`}`).join(" + ")}${f.tickets > 1 ? " · separate operators" : ""}</div>` : "";
+      li.innerHTML = `<button type="button" aria-pressed="false"><div class="j-top"><b>${hhmm(j.dep)} → ${hhmm(j.arr)}</b><span>${mins} min · ${ch} ${fare}</span></div><div class="j-legs">${j.legs.map(legHTML).join("")}</div>${fareNote}</button>`;
       li.querySelector("button")!.addEventListener("click", () => showRoute(i, true));
       box.append(li);
     });
@@ -490,6 +515,189 @@ async function boot(): Promise<void> {
   $("rSwap").addEventListener("click", () => { [rFrom.value, rTo.value] = [rTo.value, rFrom.value]; if (rFrom.value && rTo.value) runPlan(); });
   $("rClear").addEventListener("click", () => { clearRoute(); $("rResults").innerHTML = ""; $("rMsg").textContent = ""; });
 
+
+  // ---- links: the URL always says which station (and panel) you're looking at, so it can be bookmarked or sent
+  function setParam(k: string, v: string | null): void {
+    const u = new URL(location.href);
+    if (v == null) u.searchParams.delete(k);
+    else u.searchParams.set(k, v);
+    if (u.href !== location.href) history.replaceState(null, "", u);
+  }
+
+  // ---- short notices
+  const toast = $("toast");
+  let toastTimer = 0;
+  function say(msg: string, ms = 6000): void {
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => (toast.hidden = true), ms);
+  }
+
+  // ---- nearest station: your location is used on this device only, never sent anywhere
+  let hereMarker: maplibregl.Marker | null = null;
+  const metres = (a: [number, number], b: [number, number]) => {
+    const k = Math.PI / 180;
+    return Math.hypot((b[0] - a[0]) * k * Math.cos(((a[1] + b[1]) * k) / 2), (b[1] - a[1]) * k) * 6371000;
+  };
+  $("nearBtn").addEventListener("click", () => {
+    if (!("geolocation" in navigator) || !isSecureContext) { say("Your location isn't available here. Use the Stations list to find a station."); return; }
+    say("Finding your location…", 15000);
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const me: [number, number] = [pos.coords.longitude, pos.coords.latitude];
+      let best = complexes[0], bd = Infinity;
+      for (const c of complexes) { const d = metres(me, [c.lon, c.lat]); if (d < bd) { bd = d; best = c; } }
+      const el = document.createElement("div");
+      el.className = "here";
+      hereMarker?.remove();
+      hereMarker = new maplibregl.Marker({ element: el }).setLngLat(me).addTo(map);
+      select(best, bd > 15000, undefined);
+      if (bd > 15000) { say(`You seem to be outside the metro area. Nearest station: ${best.name}, ${Math.round(bd / 1000)} km away.`, 9000); return; }
+      const walk = bd * 1.3; // streets aren't straight lines
+      const dist = walk < 1000 ? `${Math.max(50, Math.round(walk / 50) * 50)} m` : `${(walk / 1000).toFixed(1)} km`;
+      say(`Nearest station: ${best.name} · about ${dist} · ${Math.max(1, Math.round(walk / 75))} min walk`, 9000);
+      const phone = innerWidth < 600;
+      map.fitBounds(new maplibregl.LngLatBounds(me, me).extend([best.lon, best.lat]), {
+        padding: { top: 130, bottom: phone ? innerHeight * 0.45 : 80, left: 60, right: innerWidth >= 900 ? 420 : 60 },
+        maxZoom: 16.5, duration: REDUCED ? 0 : 1000,
+      });
+    }, (err) => {
+      say(err.code === err.PERMISSION_DENIED
+        ? "Location is blocked for this site. Allow it in your browser's site settings, or use the Stations list."
+        : "Couldn't get your location. Try again, or use the Stations list.", 8000);
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  });
+
+  // ---- share my train: a link that opens the same scheduled train on someone else's map
+  const istDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  $("sShare").addEventListener("click", async () => {
+    if (!following) return;
+    const { trip, line } = following;
+    const dir = line.directions[String(trip.d)];
+    const from = line.stations.find((x) => x.platforms[String(trip.d)]?.id === dir.stops[0])!;
+    const u = new URL(location.origin + location.pathname);
+    u.searchParams.set("ride", trip.id);
+    u.searchParams.set("on", istDate());
+    const text = `I'm on the ${hhmm(trip.t[1])} Line ${line.line.short} train from ${from.name} to ${dir.headsign}. ${$("sNext").textContent} (scheduled times, approximate)`;
+    try {
+      if (navigator.share) { await navigator.share({ title: "My train · Mumbai Rail 3D", text, url: u.toString() }); return; }
+      await navigator.clipboard.writeText(`${text}\n${u}`);
+      say("Link copied. Paste it into a message.");
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") say(`Couldn't share automatically. Link: ${u}`, 15000);
+    }
+  });
+  function openSharedRide(id: string): void {
+    const hit = lines.flatMap((l) => l.trips.filter((t) => t.id === id).map((t) => ({ t, l })))[0];
+    if (!hit) { say("That shared train isn't in this timetable any more.", 8000); return; }
+    const on = params.get("on");
+    const head = hit.l.directions[String(hit.t.d)].headsign;
+    if (tripClock(hit.t, now()) > hit.t.t[hit.t.t.length - 2]) {
+      say(`The shared train (${hhmm(hit.t.t[1])} to ${head}) has finished its trip.`, 9000);
+      setParam("ride", null); setParam("on", null);
+      return;
+    }
+    startFollow(hit.t, hit.l, true);
+    if (on && on !== istDate()) say(`This link was shared on ${on.split("-").reverse().join("/")}. Showing the same scheduled train today.`, 9000);
+  }
+
+  // ---- about a station: facts, photos from Wikimedia Commons, links
+  type Photo = { src: string; page: string; license: string; licenseUrl: string; author: string; title: string };
+  type PhotoData = { stations: Record<string, { wikidata: string; opened: string | null; article: string | null; photos: Photo[] }>; lines: Record<string, { photos: Photo[] }> };
+  let photoData: Promise<PhotoData | null> | null = null;
+  const loadPhotos = () => (photoData ??= fetch("/data/app/photos.json").then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  let slides: Photo[] = [];
+  let slideAt = 0;
+  const aImg = $("aImg") as HTMLImageElement;
+  function showSlide(i: number): void {
+    const msg = $("aImgMsg");
+    if (!slides.length) {
+      aImg.hidden = true;
+      msg.hidden = false;
+      msg.innerHTML = `No freely licensed photos of this station yet. <a href="https://commons.wikimedia.org/wiki/Special:UploadWizard" target="_blank" rel="noopener">Add one on Wikimedia Commons</a>.`;
+      $("aCredit").textContent = "";
+      $("aCount").textContent = "";
+      ($("aPrev") as HTMLButtonElement).hidden = ($("aNext") as HTMLButtonElement).hidden = true;
+      return;
+    }
+    slideAt = (i + slides.length) % slides.length;
+    const p = slides[slideAt];
+    msg.hidden = true;
+    aImg.hidden = false;
+    aImg.src = p.src;
+    aImg.alt = p.title;
+    ($("aPrev") as HTMLButtonElement).hidden = ($("aNext") as HTMLButtonElement).hidden = slides.length < 2;
+    $("aCount").textContent = slides.length > 1 ? `${slideAt + 1} / ${slides.length}` : "";
+    const lic = p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" target="_blank" rel="noopener license">${esc(p.license)}</a>` : esc(p.license);
+    $("aCredit").innerHTML = `<span>${esc(p.title)}</span><small>Photo: ${esc(p.author)} · ${lic} · <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></small>`;
+    if (slides.length > 1) new Image().src = slides[(slideAt + 1) % slides.length].src; // warm the next one
+  }
+  aImg.addEventListener("error", () => { aImg.hidden = true; const m = $("aImgMsg"); m.hidden = false; m.textContent = navigator.onLine ? "This photo couldn't be loaded." : "Photos need an internet connection."; });
+  $("aPrev").addEventListener("click", () => showSlide(slideAt - 1));
+  $("aNext").addEventListener("click", () => showSlide(slideAt + 1));
+  $("aSlides").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.stopPropagation(); showSlide(slideAt - 1); } if (e.key === "ArrowRight") { e.stopPropagation(); showSlide(slideAt + 1); } });
+  let swipeX: number | null = null;
+  $("aSlides").addEventListener("pointerdown", (e) => (swipeX = e.clientX));
+  $("aSlides").addEventListener("pointerup", (e) => { if (swipeX != null && Math.abs(e.clientX - swipeX) > 40) showSlide(slideAt + (e.clientX < swipeX ? 1 : -1)); swipeX = null; });
+
+  const lastDeparture = (l: LineData, d: number, k: number) => Math.max(...l.trips.filter((t) => t.d === d).map((t) => t.t[2 * k + 1]));
+  const fmtDate = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  async function renderAbout(): Promise<void> {
+    const c = selected;
+    $("aName").textContent = c.name;
+    const names = [...new Set(c.stations.flatMap((x) => [x.s.mr, x.s.hi]).filter(Boolean))].join(" · ");
+    $("aSub").innerHTML = `${c.stations.map((x) => badge(x.line)).join("")} ${esc(names)}`;
+    const facts: [string, string][] = [];
+    for (const { s, line } of c.stations) {
+      const lineName = `${badge(line)} ${esc(line.line.name.split(":")[0])}`;
+      facts.push(["Line", `${lineName}<br><small>${esc(line.line.name.split(":")[1]?.trim() ?? "")}</small>`]);
+      facts.push(["Station type", line.line.form === "tunnel" ? "Underground" : "Elevated"]);
+      for (const [d, dir] of Object.entries(line.directions)) {
+        const k = dir.stops.indexOf(s.platforms[d]?.id ?? "");
+        if (k < 0 || k === dir.stops.length - 1) continue;
+        const deps = nextDepartures(line, +d, k, now(), 4);
+        const gaps = deps.slice(1).map((x, i) => x.time - deps[i].time).filter((g) => g > 0);
+        const every = gaps.length ? `every ~${Math.round(gaps.reduce((a, g) => a + g, 0) / gaps.length / 60)} min now · ` : "";
+        facts.push([`→ ${esc(dir.headsign)}`, `${every}first ${hhmm(firstDeparture(line, +d, k))}, last ${hhmm(lastDeparture(line, +d, k))}`]);
+      }
+      const order = orders.get(line)!;
+      const i = order.indexOf(s);
+      const dist0 = line.directions["0"].dist;
+      const km = (a: number, b: number) => (Math.abs(dist0[b] - dist0[a]) / 1000).toFixed(1);
+      const nb = [order[i - 1] && `${esc(order[i - 1].name)} (${km(i - 1, i)} km)`, order[i + 1] && `${esc(order[i + 1].name)} (${km(i, i + 1)} km)`].filter(Boolean).join(" · ");
+      if (nb) facts.push(["Next stations", nb]);
+    }
+    if (c.stations.length > 1) facts.push(["Interchange", `Change between ${c.stations.map((x) => `Line ${esc(x.line.line.short)}`).join(" and ")} here (walk between platforms)`]);
+    const data = await loadPhotos();
+    if (selected !== c) return; // another station was picked while loading
+    const info = c.stations.map((x) => data?.stations[x.s.id]).filter(Boolean);
+    const opened = info.map((x) => x!.opened).filter(Boolean).sort()[0];
+    if (opened) facts.splice(c.stations.length > 1 ? 0 : 2, 0, ["Opened", fmtDate(opened)]);
+    $("aFacts").innerHTML = facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    const seen = new Set<string>();
+    slides = [...info.flatMap((x) => x!.photos), ...c.stations.flatMap((x) => data?.lines[x.line.line.id]?.photos ?? [])].filter((p) => !seen.has(p.src) && seen.add(p.src)).slice(0, 8);
+    showSlide(0);
+    const links: string[] = [];
+    const art = info.map((x) => x!.article).find(Boolean);
+    if (art) links.push(`<a href="${esc(art)}" target="_blank" rel="noopener">Read more on Wikipedia</a>`);
+    links.push(`<a href="https://www.openstreetmap.org/?mlat=${c.lat.toFixed(5)}&mlon=${c.lon.toFixed(5)}#map=18/${c.lat.toFixed(5)}/${c.lon.toFixed(5)}" target="_blank" rel="noopener">Open in OpenStreetMap</a>`);
+    $("aLinks").innerHTML = links.join(" · ");
+    if (!data) $("aImgMsg").textContent = "Photos couldn't be loaded. Check your connection.";
+  }
+  function openAbout(): void {
+    showPanel(about, aboutBtn, true);
+    if (innerWidth < 600) card.hidden = true;
+    setParam("about", "1");
+    renderAbout();
+  }
+  function closeAbout(): void {
+    showPanel(about, aboutBtn, false);
+    card.hidden = false;
+    setParam("about", null);
+  }
+  aboutBtn.addEventListener("click", () => (about.hidden ? openAbout() : closeAbout()));
+  $("aboutClose").addEventListener("click", closeAbout);
+
   // ---- offline notice (the service worker keeps the app, timetables and seen map tiles)
   const offline = $("offline");
   const oldest = lines.map((l) => l.valid[0]).sort()[0];
@@ -507,6 +715,7 @@ async function boot(): Promise<void> {
       else if (!list.hidden) showPanel(list, listBtn, false);
       else if (!help.hidden) showPanel(help, helpBtn, false);
       else if (!route.hidden) showPanel(route, routeBtn, false);
+      else if (!about.hidden) closeAbout();
       return;
     }
     if (e.target instanceof HTMLInputElement) return;
@@ -551,6 +760,11 @@ async function boot(): Promise<void> {
   };
   tick();
   setInterval(tick, 1000);
+
+  // opened from a link: a shared train, or a station's About panel
+  const ride = params.get("ride");
+  if (ride) openSharedRide(ride);
+  else if (params.get("about") === "1") openAbout();
 
   // test hooks for screenshots and acceptance tests
   (window as unknown as { __mr: unknown }).__mr = {

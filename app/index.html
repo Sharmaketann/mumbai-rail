@@ -32,6 +32,9 @@
         <button id="v2d" type="button" aria-pressed="false">2D</button>
       </div>
       <button id="home" class="round" type="button" aria-label="Back to Andheri" title="Back to Andheri">⌂</button>
+      <button id="nearBtn" class="round" type="button" aria-label="Find my nearest station" title="Nearest station">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+      </button>
       <button id="theme" class="round" type="button" aria-label="Switch day or night" title="Day / night">☾</button>
     </nav>
 
@@ -41,6 +44,7 @@
         <div>
           <h1 id="cName">Andheri</h1>
           <p id="cSub" class="sub"></p>
+          <button id="aboutBtn" class="linkbtn" type="button" aria-controls="about">Photos &amp; station info →</button>
         </div>
         <span id="cCode" class="code"></span>
       </div>
@@ -65,7 +69,10 @@
           <p id="sNext" class="strip-sub"></p>
         </div>
       </div>
-      <button id="sExit" type="button">Exit</button>
+      <div class="strip-btns">
+        <button id="sShare" type="button">Share</button>
+        <button id="sExit" type="button">Exit</button>
+      </div>
     </div>
 
     <aside id="list" class="panel" hidden aria-label="Stations and transfers">
@@ -95,7 +102,7 @@
       <datalist id="stationNames"></datalist>
       <p id="rMsg" class="panel-note"></p>
       <ol id="rResults" class="journeys"></ol>
-      <p class="panel-note">Leaving now, by the approximate timetable. All metro trains are air-conditioned. Walking time at interchanges is estimated from distance.</p>
+      <p class="panel-note">Leaving now, by the approximate timetable. Fares are approximate single-journey prices before passes and card discounts; changing operator means a separate fare. Line 1 doesn't publish its fare table, so short Line 1 trips show a range. Walking time at interchanges is estimated from distance.</p>
       <button id="rClear" class="clear" type="button" hidden>Clear route from map</button>
     </aside>
 
@@ -110,6 +117,31 @@
       <p id="helpData" class="panel-note"></p>
       <p class="panel-note">Map data © OpenStreetMap contributors (ODbL). Tiles by OpenFreeMap.</p>
     </aside>
+
+    <aside id="about" class="panel about" hidden aria-labelledby="aName">
+      <div class="panel-head">
+        <div>
+          <h2 id="aName">Station</h2>
+          <p id="aSub" class="sub"></p>
+        </div>
+        <button id="aboutClose" class="round sm" type="button" aria-label="Close">✕</button>
+      </div>
+      <figure class="slides" id="aSlides" aria-roledescription="carousel" aria-label="Photos">
+        <div class="slide-frame">
+          <img id="aImg" alt="" decoding="async" />
+          <p id="aImgMsg" class="slide-msg" hidden></p>
+          <button id="aPrev" class="slide-btn prev" type="button" aria-label="Previous photo">‹</button>
+          <button id="aNext" class="slide-btn next" type="button" aria-label="Next photo">›</button>
+          <span id="aCount" class="slide-count" aria-live="polite"></span>
+        </div>
+        <figcaption id="aCredit" class="credit"></figcaption>
+      </figure>
+      <dl id="aFacts" class="facts"></dl>
+      <p id="aLinks" class="links"></p>
+      <p class="panel-note">Photos from Wikimedia Commons under free licences, credited above each caption. Facts from this map's approximate timetable and Wikidata.</p>
+    </aside>
+
+    <div id="toast" class="toast" role="status" hidden></div>
 
     <div id="offline" class="offline" role="status" hidden></div>
 
